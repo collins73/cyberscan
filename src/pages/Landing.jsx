@@ -7,6 +7,7 @@ import {
   Zap, Lock, BookOpen
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import FounderSection from '../components/landing/FounderSection';
 
 const STEPS = [
   {
@@ -332,6 +333,9 @@ export default function Landing() {
           </div>
         </section>
 
+        {/* Founder credibility */}
+        <FounderSection />
+
         {/* CTA */}
         <section className="max-w-6xl mx-auto px-6 py-20 text-center">
           <motion.div
@@ -369,6 +373,11 @@ export default function Landing() {
             <span className="text-slate-400 font-semibold">CodeGuard</span>
           </div>
           <p>The Verification Layer for AI-Generated Code</p>
+          <div className="flex justify-center gap-5 mt-3">
+            <button onClick={() => navigate('/Security')} className="text-slate-500 hover:text-cyan-400 transition-colors">How We Handle Your Code</button>
+            <button onClick={() => navigate('/Methodology')} className="text-slate-500 hover:text-cyan-400 transition-colors">Methodology</button>
+            <button onClick={() => navigate('/SampleReport')} className="text-slate-500 hover:text-cyan-400 transition-colors">Sample Report</button>
+          </div>
           <p className="mt-2">© {new Date().getFullYear()} Demayne Collins. All rights reserved.</p>
         </footer>
       </div>
