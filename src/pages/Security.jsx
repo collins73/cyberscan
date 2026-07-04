@@ -26,8 +26,8 @@ const SECTIONS = [
     icon: Clock,
     title: 'Retention',
     points: [
-      'Scan results are retained until you delete or archive them — you control the lifecycle of every scan record.',
-      'There is currently no automatic time-based purge; deleting a scan removes it from your workspace.',
+      'Scan results are automatically purged 30 days after creation — findings, code excerpts, and related metrics are deleted by a daily retention job.',
+      'You can delete or archive any scan earlier at any time; deletion removes it from your workspace.',
     ],
   },
   {
@@ -43,6 +43,7 @@ const SECTIONS = [
     title: 'Access & transport',
     points: [
       'All traffic between your browser, CodeGuard, and the GitHub API is encrypted in transit (TLS).',
+      'Repository scans use your own GitHub account via OAuth — you connect it yourself, scans run under your token, and you can revoke access at any time from your GitHub settings. If you haven\'t connected an account, scans fall back to CodeGuard\'s read-only service credential.',
       'GitHub access is read-only for scanning. CodeGuard only writes to your repository when you explicitly request a fix pull request.',
       'API keys are stored as SHA-256 hashes — the raw key is shown once and never persisted.',
     ],

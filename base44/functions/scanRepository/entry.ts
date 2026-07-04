@@ -312,9 +312,15 @@ Deno.serve(async (req) => {
     }
     const [, owner, repo] = match;
 
-    const token = Deno.env.get('GITHUB_TOKEN');
+    // Prefer the current app user's own GitHub OAuth connection; fall back to the shared token
+    let token = null;
+    try {
+      const conn = await base44.asServiceRole.connectors.getCurrentAppUserConnection('69e6ef79b8560c81acb30cf1');
+      if (conn?.accessToken) token = conn.accessToken;
+    } catch (_) { /* user has not connected their GitHub account */ }
+    if (!token) token = Deno.env.get('GITHUB_TOKEN');
     if (!token) {
-      return Response.json({ error: 'GITHUB_TOKEN not configured' }, { status: 500 });
+      return Response.json({ error: 'No GitHub access available. Connect your GitHub account to scan repositories.' }, { status: 500 });
     }
 
     // --- Quick validation (runs fast, so genuine errors return immediately) ---

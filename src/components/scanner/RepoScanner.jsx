@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Github, GitBranch, FolderOpen, Bot, Scan, Info, AlertTriangle } from 'lucide-react';
 import { motion } from 'framer-motion';
+import GitHubConnect from './GitHubConnect';
 
 const MODELS = [
   { value: 'automatic', label: 'Auto', description: 'Default' },
@@ -94,12 +95,15 @@ export default function RepoScanner({ onScanComplete, onScanStart }) {
           </div>
         </div>
 
+        {/* GitHub connection */}
+        <GitHubConnect />
+
         {/* Info banner */}
         <div className="flex items-start gap-2 bg-blue-500/10 border border-blue-500/20 rounded-lg p-3 mb-6 text-xs text-blue-300">
           <Info className="w-4 h-4 flex-shrink-0 mt-0.5" />
           <span>
             Fetches and analyzes up to <strong>{maxFiles} files</strong> from your repository using the GitHub API.
-            Private repos require a valid <code className="bg-slate-800 px-1 rounded">GITHUB_TOKEN</code> with <code className="bg-slate-800 px-1 rounded">repo</code> scope.
+            Connect your GitHub account above to scan private repos with your own token.
           </span>
         </div>
 
