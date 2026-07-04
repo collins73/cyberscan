@@ -1,28 +1,20 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Shield, ArrowLeft, Target, GitBranch, FlaskConical, AlertTriangle } from 'lucide-react';
+import { Shield, ArrowLeft, Target, Scale, MessageCircle, HelpCircle } from 'lucide-react';
+import DataSources from '../components/methodology/DataSources';
+import VerificationPipeline from '../components/methodology/VerificationPipeline';
+import ScopeLimits from '../components/methodology/ScopeLimits';
 
-const ACTORS = [
-  {
-    name: 'APT28', id: 'G0007', color: 'text-violet-400 border-violet-500/30 bg-violet-500/10',
-    desc: 'GRU-attributed group known for exploiting public-facing applications and credential access. Emulated TTPs include T1190 (Exploit Public-Facing Application) and T1071.001 (Web Protocols).',
-  },
-  {
-    name: 'Lazarus Group', id: 'G0032', color: 'text-amber-400 border-amber-500/30 bg-amber-500/10',
-    desc: 'DPRK-attributed group with extensive credential-harvesting and supply-chain tradecraft. Emulated TTPs include T1552.001 (Credentials In Files) and T1078.004 (Cloud Accounts).',
-  },
-  {
-    name: 'FIN7', id: 'G0046', color: 'text-red-400 border-red-500/30 bg-red-500/10',
-    desc: 'Financially motivated group targeting payment and e-commerce systems. Emulated TTPs include T1190, T1505.003 (Web Shell), and T1059.007 (JavaScript execution).',
-  },
+const ACTOR_PROFILE_POINTS = [
+  'The MITRE ATT&CK techniques publicly attributed to the group',
+  'The industries and asset types the group is documented targeting',
+  'The vulnerability classes (CWEs) that enable those techniques',
 ];
 
-const MAPPINGS = [
-  { ttp: 'T1190 — Exploit Public-Facing Application', classes: 'SQL Injection (CWE-89), SSRF (CWE-918), Insecure Deserialization (CWE-502)' },
-  { ttp: 'T1552.001 — Credentials In Files', classes: 'Hardcoded Credentials (CWE-798)' },
-  { ttp: 'T1059.007 — JavaScript Execution', classes: 'Cross-Site Scripting (CWE-79)' },
-  { ttp: 'T1505.003 — Web Shell', classes: 'OS Command Injection (CWE-78), Unrestricted Upload (CWE-434)' },
-  { ttp: 'T1078 — Valid Accounts', classes: 'Missing Authentication (CWE-306), Broken Access Control (CWE-284)' },
+const COMPLIANCE = [
+  { name: 'OWASP Top 10', desc: 'Direct category mapping per finding' },
+  { name: 'PCI DSS', desc: 'Relevant requirements for findings affecting cardholder data environments (e.g., Requirement 6, secure systems and software)' },
+  { name: 'SOC 2', desc: 'Relevant Trust Services Criteria control areas (e.g., CC7 series, system monitoring and vulnerability management)' },
 ];
 
 export default function Methodology() {
@@ -45,110 +37,133 @@ export default function Methodology() {
       </nav>
 
       <div className="max-w-3xl mx-auto px-6 py-14">
-        <header className="mb-10">
-          <h1 className="text-4xl font-extrabold mb-3">Adversary Emulation Methodology</h1>
+        {/* Intro */}
+        <header className="mb-12">
+          <h1 className="text-4xl font-extrabold mb-4 leading-tight">How CodeGuard Works: Our Adversary Emulation Methodology</h1>
+          <p className="text-slate-300 leading-relaxed mb-4">
+            CodeGuard is built on a simple premise: finding a vulnerability tells you a door exists.
+            Verifying a fix tells you the door is actually closed. This page explains exactly how we do
+            that — what our adversary emulation is, where our data comes from, what our verification tests
+            do, and just as importantly, what they don't do.
+          </p>
           <p className="text-slate-400 leading-relaxed">
-            How CodeGuard maps findings to real adversary tradecraft and what "verification" tests — written for security engineers who are right to be skeptical.
+            We publish this methodology because security tools should be able to explain themselves.
+            If you're a security engineer evaluating us, this page is for you.
           </p>
         </header>
 
+        {/* The problem */}
+        <section className="mb-12">
+          <div className="flex items-center gap-2.5 mb-4">
+            <HelpCircle className="w-5 h-5 text-cyan-400" />
+            <h2 className="text-xl font-bold">The Problem We Address</h2>
+          </div>
+          <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
+            <p>
+              Modern development teams generate code — and fixes — faster than ever, increasingly with AI
+              assistance. Detection tooling is mature: SAST, SCA, and AI-assisted scanners reliably find
+              known vulnerability classes, and tools like automated fix generation can propose patches in seconds.
+            </p>
+            <p>
+              What the ecosystem lacks is independent verification. A patch that satisfies a scanner's
+              pattern match has not necessarily eliminated the exploit path an attacker would use.
+              Remediation without verification produces a false sense of closure — and an audit trail
+              that says "fixed" without evidence.
+            </p>
+            <p className="bg-cyan-500/5 border border-cyan-500/20 rounded-xl p-4">
+              CodeGuard sits after detection and remediation in your workflow. It answers one question:{' '}
+              <span className="font-semibold text-cyan-300">does the remediated code path remain susceptible
+              to the specific adversary techniques associated with this vulnerability class?</span>
+            </p>
+          </div>
+        </section>
+
+        <DataSources />
+
         {/* Threat actor profiles */}
-        <section className="mb-10">
+        <section className="mb-12">
           <div className="flex items-center gap-2.5 mb-4">
             <Target className="w-5 h-5 text-cyan-400" />
             <h2 className="text-xl font-bold">Threat Actor Profiles</h2>
           </div>
-          <p className="text-slate-400 text-sm leading-relaxed mb-4">
-            Actor profiles are sourced entirely from public MITRE ATT&CK group data — the group-to-technique
-            mappings published by MITRE, not proprietary intelligence. We emulate documented procedures; we do not claim insight into any group's current operations.
+          <p className="text-slate-300 text-sm leading-relaxed mb-4">
+            CodeGuard maintains profiles for documented threat groups — including APT28, Lazarus Group,
+            and FIN7 — consisting of:
           </p>
-          <div className="space-y-3">
-            {ACTORS.map(a => (
-              <div key={a.id} className="bg-slate-900/60 border border-slate-800 rounded-xl p-5">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className={`text-xs font-semibold px-2.5 py-1 rounded border ${a.color}`}>{a.name}</span>
-                  <span className="text-slate-500 font-mono text-xs">ATT&CK {a.id}</span>
-                </div>
-                <p className="text-slate-300 text-sm leading-relaxed">{a.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* TTP mapping */}
-        <section className="mb-10">
-          <div className="flex items-center gap-2.5 mb-4">
-            <GitBranch className="w-5 h-5 text-cyan-400" />
-            <h2 className="text-xl font-bold">How TTPs Map to Vulnerability Classes</h2>
-          </div>
-          <p className="text-slate-400 text-sm leading-relaxed mb-4">
-            Each finding is classified by CWE. Each CWE class is associated with the ATT&CK techniques an adversary
-            would use to exploit it, filtered to techniques documented in the emulated group's procedure examples.
-            The mapping is deterministic — the same finding always maps to the same technique set.
-          </p>
-          <div className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-x-auto">
-            <table className="w-full text-sm min-w-[560px]">
-              <thead>
-                <tr className="border-b border-slate-800 text-slate-500 text-left text-xs">
-                  <th className="px-4 py-3 font-medium">ATT&CK Technique</th>
-                  <th className="px-4 py-3 font-medium">Vulnerability Classes</th>
-                </tr>
-              </thead>
-              <tbody>
-                {MAPPINGS.map(m => (
-                  <tr key={m.ttp} className="border-b border-slate-800/50 last:border-0">
-                    <td className="px-4 py-3 font-mono text-cyan-400 text-xs whitespace-nowrap">{m.ttp}</td>
-                    <td className="px-4 py-3 text-slate-300">{m.classes}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        {/* Verification logic */}
-        <section className="mb-10">
-          <div className="flex items-center gap-2.5 mb-4">
-            <FlaskConical className="w-5 h-5 text-cyan-400" />
-            <h2 className="text-xl font-bold">Verification Test Logic</h2>
-          </div>
-          <div className="bg-cyan-500/5 border border-cyan-500/20 rounded-xl p-5 mb-4 text-sm text-slate-300 leading-relaxed">
-            <span className="text-cyan-400 font-semibold">Definition: </span>
-            CodeGuard tests whether the remediated code path remains susceptible to the specific TTPs associated with the mapped CVE.
-          </div>
-          <ol className="space-y-3">
-            {[
-              'The original finding is classified by CWE and, where applicable, mapped to a known CVE class.',
-              'The associated ATT&CK techniques are selected from the emulated actor\'s documented procedures.',
-              'Attack-chain variants derived from those techniques — payload families, encoding variants, and bypass patterns — are evaluated against the remediated code path.',
-              'The result is recorded per finding: verified (no tested variant reaches the vulnerable sink), failed (at least one variant does, with the specific variant documented), or pending.',
-            ].map((step, i) => (
-              <li key={i} className="flex gap-3 text-sm text-slate-300 leading-relaxed">
+          <ol className="space-y-2.5 mb-4">
+            {ACTOR_PROFILE_POINTS.map((p, i) => (
+              <li key={p} className="flex gap-3 text-sm text-slate-300 leading-relaxed">
                 <span className="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 text-xs font-bold flex items-center justify-center mt-0.5">{i + 1}</span>
-                {step}
+                {p}
               </li>
             ))}
           </ol>
+          <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-5 text-sm text-slate-400 leading-relaxed">
+            When CodeGuard maps a finding in your code to a threat actor, it means: <em className="text-slate-300">this
+            vulnerability class enables techniques this group is publicly documented using, and your industry
+            profile matches their documented targeting.</em> It does not mean this group is attacking you, has
+            attacked you, or will attack you. The mapping is a prioritization and communication tool grounded
+            in documented adversary behavior — not a threat prediction.
+          </div>
         </section>
 
-        {/* Limitations */}
-        <section>
+        <VerificationPipeline />
+        <ScopeLimits />
+
+        {/* Compliance mapping */}
+        <section className="mb-12">
           <div className="flex items-center gap-2.5 mb-4">
-            <AlertTriangle className="w-5 h-5 text-amber-400" />
-            <h2 className="text-xl font-bold">Scope & Limitations</h2>
+            <Scale className="w-5 h-5 text-cyan-400" />
+            <h2 className="text-xl font-bold">Compliance Mapping</h2>
           </div>
-          <ul className="space-y-2.5 bg-slate-900/60 border border-slate-800 rounded-xl p-5">
-            {[
-              'Verification covers the tested attack chains at the time of testing. It is not a penetration test, and it does not certify overall security.',
-              'A "verified" result means no tested TTP variant succeeded against the remediated path — not that the code is immune to techniques outside the tested set.',
-              'Novel exploitation techniques, runtime-environment issues, and business-logic flaws outside the mapped CWE class are out of scope for a given verification.',
-            ].map(l => (
-              <li key={l} className="flex gap-2.5 text-sm text-slate-400 leading-relaxed">
-                <span className="text-amber-500 mt-1 flex-shrink-0">·</span> {l}
-              </li>
+          <p className="text-slate-400 text-sm leading-relaxed mb-4">
+            Each finding and verification result is mapped to the frameworks commercial teams are most often audited against:
+          </p>
+          <div className="space-y-3 mb-4">
+            {COMPLIANCE.map(c => (
+              <div key={c.name} className="bg-slate-900/60 border border-slate-800 rounded-xl p-4">
+                <p className="text-cyan-400 font-semibold text-sm mb-1">{c.name}</p>
+                <p className="text-slate-300 text-sm leading-relaxed">{c.desc}</p>
+              </div>
             ))}
-          </ul>
+          </div>
+          <p className="text-slate-400 text-sm leading-relaxed">
+            These mappings are provided as audit evidence support. CodeGuard is not a certification body,
+            and its reports do not constitute compliance certification — they document your vulnerability
+            management and remediation verification process, which is the evidence auditors ask for.
+          </p>
         </section>
+
+        {/* Code handling */}
+        <section className="mb-12">
+          <h2 className="text-xl font-bold mb-3">How We Handle Your Code</h2>
+          <p className="text-slate-400 text-sm leading-relaxed">
+            Full details are on our{' '}
+            <button onClick={() => navigate('/Security')} className="text-cyan-400 hover:underline">
+              Security &amp; Data Handling page
+            </button>. In brief: analysis is performed on the code you authorize, results are retained
+            under your control, and your code is never used to train models.
+          </p>
+        </section>
+
+        {/* Questions */}
+        <section className="mb-10">
+          <div className="flex items-center gap-2.5 mb-3">
+            <MessageCircle className="w-5 h-5 text-cyan-400" />
+            <h2 className="text-xl font-bold">Questions or Challenges to This Methodology</h2>
+          </div>
+          <p className="text-slate-400 text-sm leading-relaxed">
+            We consider this page a living document and expect it to be scrutinized. Methodology questions,
+            corrections, and challenges are welcome. We would rather narrow a claim than defend an inflated one.
+          </p>
+        </section>
+
+        <footer className="border-t border-slate-800 pt-6">
+          <p className="text-slate-600 text-xs italic leading-relaxed">
+            MITRE ATT&CK® is a registered trademark of The MITRE Corporation. CodeGuard is not affiliated
+            with or endorsed by MITRE, NIST, or any government agency.
+          </p>
+        </footer>
       </div>
     </div>
   );
