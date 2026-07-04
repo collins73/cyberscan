@@ -11,8 +11,8 @@ import { Button } from '@/components/ui/button';
 const STEPS = [
   {
     icon: Code,
-    title: 'Connect Your Repo or Paste Code',
-    description: 'Connect your GitHub repository for full codebase scanning, or paste code snippets for instant analysis — no size limits.',
+    title: 'Connect Your Repo or Paste Fixed Code',
+    description: 'Connect your GitHub repository or paste the patched code — whether the fix came from Copilot Autofix, Snyk, or a human.',
     color: 'cyan',
     demo: (
       <div className="bg-slate-950 rounded-lg p-4 font-mono text-xs text-green-400 border border-cyan-500/20">
@@ -25,8 +25,8 @@ const STEPS = [
   },
   {
     icon: Shield,
-    title: 'AI Scans for Vulnerabilities',
-    description: 'Our AI engine detects 20+ vulnerability types including SQL injection, XSS, RCE, and more.',
+    title: 'Attack Chains Test the Fix',
+    description: 'CodeGuard replays realistic attack chains mapped to named threat actors — APT28, Lazarus Group, FIN7 — using MITRE ATT&CK TTPs.',
     color: 'orange',
     demo: (
       <div className="space-y-2">
@@ -51,8 +51,8 @@ const STEPS = [
   },
   {
     icon: GitPullRequest,
-    title: 'Auto-Fix via GitHub PR',
-    description: 'One click generates an AI-patched pull request directly to your repository.',
+    title: 'Verify the Fix Holds — or Patch via PR',
+    description: 'If the fix fails under attack, CodeGuard flags the gap and can open a hardened pull request directly to your repository.',
     color: 'green',
     demo: (
       <div className="bg-slate-900 border border-green-500/20 rounded-lg p-4 text-xs">
@@ -71,8 +71,8 @@ const STEPS = [
   },
   {
     icon: BarChart3,
-    title: 'Track & Monitor',
-    description: 'View analytics, set policies, schedule scans, and monitor your security posture over time.',
+    title: 'Generate Audit-Ready Evidence',
+    description: 'Every verification produces evidence you can hand to auditors — plus ongoing monitoring so verified fixes stay verified.',
     color: 'violet',
     demo: (
       <div className="grid grid-cols-2 gap-2">
@@ -93,12 +93,12 @@ const STEPS = [
 ];
 
 const FEATURES = [
-  { emoji: '🔍', label: 'AI Code Scanning', desc: 'Detect vulnerabilities across OWASP Top 10, CVEs, and custom policies in seconds', path: '/Scanner', color: 'cyan' },
-  { emoji: '🤖', label: 'Auto-Fix PRs', desc: 'CodeGuard generates the fix and opens a GitHub Pull Request automatically — no manual patching', path: '/Scanner', color: 'green' },
-  { emoji: '🛡️', label: 'Security Policies', desc: 'Define org-wide security rules and enforce them across every repo and team', path: '/PolicyEngine', color: 'blue' },
-  { emoji: '📊', label: 'Compliance Reporting', desc: 'Generate audit-ready reports for SOC 2, ISO 27001, and PCI DSS', path: '/Analytics', color: 'violet' },
-  { emoji: '🔴', label: 'Red Team Simulation', desc: 'Simulate real-world attack scenarios before bad actors do', path: '/RedTeam', color: 'red' },
-  { emoji: '⚡', label: 'CI/CD Integration', desc: 'Block insecure code at the pipeline level before it ever hits production', path: '/Monitoring', color: 'orange' },
+  { emoji: '✅', label: 'Fix Verification', desc: 'Independently verify that applied fixes — AI or human — actually hold under attack', path: '/Scanner', color: 'cyan' },
+  { emoji: '🎯', label: 'Threat Actor Attack Chains', desc: 'Realistic attack chains mapped to APT28, Lazarus Group, and FIN7 using MITRE ATT&CK TTPs', path: '/RedTeam', color: 'red' },
+  { emoji: '🤖', label: 'Hardening PRs', desc: 'When a fix fails verification, CodeGuard opens a hardened pull request to close the gap', path: '/Scanner', color: 'green' },
+  { emoji: '📊', label: 'Audit-Ready Evidence', desc: 'Verification evidence and compliance reports for SOC 2, ISO 27001, and PCI DSS', path: '/Analytics', color: 'violet' },
+  { emoji: '🛡️', label: 'Verification Policies', desc: 'Define org-wide verification gates and enforce them across every repo and team', path: '/PolicyEngine', color: 'blue' },
+  { emoji: '⚡', label: 'CI/CD Verification Gate', desc: 'Block unverified fixes at the pipeline level before they ever hit production', path: '/Monitoring', color: 'orange' },
 ];
 
 const colorMap = {
@@ -170,16 +170,16 @@ export default function Landing() {
         <section className="max-w-6xl mx-auto px-6 py-24 text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <div className="inline-flex items-center gap-2 bg-green-500/10 border border-green-500/30 rounded-full px-4 py-1.5 text-green-400 text-sm mb-6">
-              <Zap className="w-4 h-4" /> AsCaaS Platform
+              <Zap className="w-4 h-4" /> The Verification Layer for AI-Generated Code
             </div>
             <h1 className="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
-              Application Security<br />
+              Prove Your Fixes<br />
               <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
-                Code as a Service
+                Survive Real Attackers
               </span>
             </h1>
             <p className="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto mb-10">
-              CodeGuard is the first AsCaaS platform — AI-powered security scanning, auto-remediation, and compliance built directly into your dev workflow. Ship secure code without slowing down.
+              45% of AI-generated code introduces OWASP Top 10 vulnerabilities — and teams ship AI code patched by AI fixes with no independent verification. CodeGuard closes the trust gap: after any tool applies a fix, we verify it holds against realistic attack chains mapped to APT28, Lazarus Group, and FIN7 TTPs — and generate audit-ready evidence.
             </p>
             <div className="flex gap-4 justify-center flex-wrap">
               <Button
@@ -187,7 +187,7 @@ export default function Landing() {
                 size="lg"
                 className="bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-bold text-base px-8 hover:opacity-90"
               >
-                <Play className="w-5 h-5 mr-2" /> Start Scanning Free
+                <Play className="w-5 h-5 mr-2" /> Verify Your Codebase
               </Button>
               <Button
                 variant="outline"
@@ -208,9 +208,9 @@ export default function Landing() {
             className="grid grid-cols-3 gap-6 max-w-2xl mx-auto mt-16"
           >
             {[
-              { value: '10,000+', label: 'Vulnerabilities Detected' },
-              { value: 'Auto-Fix', label: 'via GitHub PR' },
-              { value: 'OWASP', label: 'Top 10 Coverage' },
+              { value: '45%', label: 'of AI Code Ships OWASP Top 10 Flaws' },
+              { value: 'MITRE', label: 'ATT&CK-Mapped Attack Chains' },
+              { value: 'Audit-Ready', label: 'Verification Evidence' },
             ].map(stat => (
               <div key={stat.label} className="text-center">
                 <p className="text-3xl font-bold text-green-400">{stat.value}</p>
@@ -224,7 +224,7 @@ export default function Landing() {
         <section id="how-it-works" className="max-w-6xl mx-auto px-6 py-20">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-3">How It Works</h2>
-            <p className="text-slate-400">From code to secure in 4 simple steps</p>
+            <p className="text-slate-400">From applied fix to verified evidence in 4 steps</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -300,7 +300,7 @@ export default function Landing() {
         <section className="max-w-6xl mx-auto px-6 py-20">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-3">Core Features</h2>
-            <p className="text-slate-400">Everything an AsCaaS platform needs to keep your code secure</p>
+            <p className="text-slate-400">Everything you need to trust AI-generated code and AI-applied fixes</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {FEATURES.map((feature) => {
@@ -330,9 +330,9 @@ export default function Landing() {
             className="bg-gradient-to-br from-cyan-500/10 to-blue-500/10 border border-cyan-500/20 rounded-3xl p-12"
           >
             <Lock className="w-12 h-12 text-cyan-400 mx-auto mb-4" />
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to Secure Your Code?</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to Trust Your Fixes?</h2>
             <p className="text-slate-400 mb-8 max-w-xl mx-auto">
-              Start scanning in seconds. No setup required — just paste your code and let CodeGuard do the rest.
+              Verify in seconds. No setup required — connect your repo and let CodeGuard prove your fixes hold against real attack chains.
             </p>
             <Button
               onClick={() => navigate('/Analytics')}
@@ -342,7 +342,7 @@ export default function Landing() {
               <Shield className="w-5 h-5 mr-2" /> Launch CodeGuard
             </Button>
             <div className="flex justify-center gap-6 mt-8 text-sm text-slate-500">
-              {['No credit card required', 'AI-powered results', 'GitHub integration'].map(item => (
+              {['No credit card required', 'Audit-ready evidence', 'GitHub integration'].map(item => (
                 <span key={item} className="flex items-center gap-1">
                   <CheckCircle className="w-4 h-4 text-green-500" /> {item}
                 </span>
@@ -357,7 +357,7 @@ export default function Landing() {
             <Shield className="w-4 h-4 text-cyan-500" />
             <span className="text-slate-400 font-semibold">CodeGuard</span>
           </div>
-          <p>Application Security Code as a Service (AsCaaS)</p>
+          <p>The Verification Layer for AI-Generated Code</p>
           <p className="mt-2">© {new Date().getFullYear()} Demayne Collins. All rights reserved.</p>
         </footer>
       </div>
