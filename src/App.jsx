@@ -16,6 +16,7 @@ import Projects from './pages/Projects';
 import AlertsDashboard from './pages/AlertsDashboard';
 import PolicyEngine from './pages/PolicyEngine';
 import PRIntegration from './pages/PRIntegration';
+import SampleReport from './pages/SampleReport';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 
@@ -27,7 +28,7 @@ const LayoutWrapper = ({ children, currentPageName }) => Layout ?
   <Layout currentPageName={currentPageName}>{children}</Layout>
   : <>{children}</>;
 
-const PUBLIC_PATHS = ['/DeveloperPortal'];
+const PUBLIC_PATHS = ['/DeveloperPortal', '/SampleReport'];
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, isAuthenticated, navigateToLogin } = useAuth();
@@ -37,6 +38,7 @@ const AuthenticatedApp = () => {
     return (
       <Routes>
         <Route path="/DeveloperPortal" element={<DeveloperPortal />} />
+        <Route path="/SampleReport" element={<SampleReport />} />
       </Routes>
     );
   }
@@ -84,6 +86,7 @@ const AuthenticatedApp = () => {
       <Route path="/PRIntegration" element={<LayoutWrapper currentPageName="PRIntegration"><PRIntegration /></LayoutWrapper>} />
       <Route path="/OperationsManual" element={<OperationsManual />} />
       <Route path="/DeveloperPortal" element={<DeveloperPortal />} />
+      <Route path="/SampleReport" element={<SampleReport />} />
       <Route path="/Landing" element={<Landing />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>

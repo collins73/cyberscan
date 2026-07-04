@@ -197,7 +197,18 @@ export default function Landing() {
               >
                 See How It Works
               </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                onClick={() => navigate('/SampleReport')}
+                className="border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/10 text-base px-8"
+              >
+                View Sample Report
+              </Button>
             </div>
+            <p className="text-slate-600 text-xs mt-6 max-w-xl mx-auto">
+              What "verification" means: CodeGuard tests whether the remediated code path remains susceptible to the specific TTPs associated with the mapped CVE.
+            </p>
           </motion.div>
 
           {/* Stats */}

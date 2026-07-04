@@ -21,9 +21,9 @@ const ENDPOINTS = [
 ];
 
 const PRICING = [
-  { name: 'Free', price: '$0', limit: '10 scans/day', features: ['Code snippet scanning', 'OWASP Top 10', 'Community support'], accent: 'border-slate-700' },
-  { name: 'Pro', price: '$19.99', limit: '100 scans/day', features: ['Everything in Free', 'Repository scanning', 'Compliance reports', 'Priority support'], accent: 'border-cyan-500/50', highlighted: true },
-  { name: 'Enterprise', price: '$99.99', limit: '1000 scans/day', features: ['Everything in Pro', 'Dedicated throughput', 'SLA & audit support', 'Custom policies'], accent: 'border-violet-500/50' },
+  { name: 'Free', price: '$0', per: '/mo', limit: 'Find issues', features: ['Vulnerability detection', 'Basic threat actor mapping', 'OWASP Top 10 categorization', 'Community support'], accent: 'border-slate-700' },
+  { name: 'Pro', price: '$19', per: '/dev/mo', limit: 'Verify every fix', features: ['Everything in Free', 'Fix verification against mapped TTPs', 'PR-attached verification comments', 'Priority support'], accent: 'border-cyan-500/50', highlighted: true },
+  { name: 'Team', price: '$49', per: '/dev/mo', limit: 'Evidence at scale', features: ['Everything in Pro', 'Audit-ready report exports', 'Compliance mapping (OWASP, PCI DSS, SOC 2)', 'Multi-repo dashboards'], accent: 'border-violet-500/50' },
 ];
 
 const CURL_EXAMPLE = `curl -X POST https://your-app.base44.app/functions/scanCodeApi \\
@@ -266,7 +266,7 @@ export default function DeveloperPortal() {
                   </span>
                 )}
                 <h3 className="text-lg font-bold mb-1">{tier.name}</h3>
-                <p className="text-3xl font-extrabold mb-1">{tier.price}<span className="text-sm text-slate-500 font-normal">/mo</span></p>
+                <p className="text-3xl font-extrabold mb-1">{tier.price}<span className="text-sm text-slate-500 font-normal">{tier.per}</span></p>
                 <p className="text-cyan-400 text-sm mb-5">{tier.limit}</p>
                 <ul className="space-y-2">
                   {tier.features.map((f) => (
@@ -278,6 +278,11 @@ export default function DeveloperPortal() {
               </div>
             ))}
           </div>
+          <p className="text-slate-500 text-xs text-center mt-6 max-w-2xl mx-auto">
+            What "verification" means: CodeGuard tests whether the remediated code path remains susceptible to the
+            specific TTPs associated with the mapped CVE. Verification reflects resistance to the tested attack chains
+            at the time of testing — it is not a certification of overall security.
+          </p>
         </section>
 
         {/* Footer */}
