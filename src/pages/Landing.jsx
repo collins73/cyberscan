@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import FounderSection from '../components/landing/FounderSection';
+import ComparisonSection from '../components/landing/ComparisonSection';
 
 const STEPS = [
   {
@@ -332,6 +333,9 @@ export default function Landing() {
             })}
           </div>
         </section>
+
+        {/* Comparison */}
+        <ComparisonSection />
 
         {/* Founder credibility */}
         <FounderSection />
