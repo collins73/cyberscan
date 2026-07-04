@@ -9,6 +9,7 @@ import {
 import { Button } from '@/components/ui/button';
 import FounderSection from '../components/landing/FounderSection';
 import ComparisonSection from '../components/landing/ComparisonSection';
+import SegmentsSection from '../components/landing/SegmentsSection';
 
 const STEPS = [
   {
@@ -333,6 +334,9 @@ export default function Landing() {
             })}
           </div>
         </section>
+
+        {/* Commercial segments */}
+        <SegmentsSection />
 
         {/* Comparison */}
         <ComparisonSection />
