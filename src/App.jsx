@@ -30,7 +30,7 @@ const LayoutWrapper = ({ children, currentPageName }) => Layout ?
   <Layout currentPageName={currentPageName}>{children}</Layout>
   : <>{children}</>;
 
-const PUBLIC_PATHS = ['/DeveloperPortal', '/SampleReport', '/Security', '/Methodology'];
+const PUBLIC_PATHS = ['/DeveloperPortal', '/SampleReport', '/Security', '/Methodology', '/methodology'];
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, isAuthenticated, navigateToLogin } = useAuth();
@@ -43,6 +43,7 @@ const AuthenticatedApp = () => {
         <Route path="/SampleReport" element={<SampleReport />} />
         <Route path="/Security" element={<Security />} />
         <Route path="/Methodology" element={<Methodology />} />
+        <Route path="/methodology" element={<Methodology />} />
       </Routes>
     );
   }
@@ -93,6 +94,7 @@ const AuthenticatedApp = () => {
       <Route path="/SampleReport" element={<SampleReport />} />
       <Route path="/Security" element={<Security />} />
       <Route path="/Methodology" element={<Methodology />} />
+      <Route path="/methodology" element={<Methodology />} />
       <Route path="/Landing" element={<Landing />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>

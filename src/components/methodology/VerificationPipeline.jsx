@@ -1,14 +1,15 @@
 import React from 'react';
 import { FlaskConical } from 'lucide-react';
+import Code from './Code';
 
 const STAGES = [
   {
     title: 'Stage 1 — Detection and classification',
-    body: 'Static analysis identifies vulnerability findings and classifies each against CWE. Each finding receives a CVSS score and, where applicable, associated CVE references for known-vulnerable dependencies.',
+    body: <>Static analysis identifies vulnerability findings and classifies each against <Code>CWE</Code>. Each finding receives a <Code>CVSS</Code> score and, where applicable, associated <Code>CVE</Code> references for known-vulnerable dependencies.</>,
   },
   {
     title: 'Stage 2 — Technique mapping',
-    body: "Each finding's weakness class is mapped to the MITRE ATT&CK techniques it enables. Example: a SQL injection finding (CWE-89) maps to techniques including Exploit Public-Facing Application (T1190). The report shows which profiled threat actors are publicly documented using those techniques against organizations in your sector.",
+    body: <>Each finding's weakness class is mapped to the MITRE ATT&CK techniques it enables. Example: a SQL injection finding (<Code>CWE-89</Code>) maps to techniques including Exploit Public-Facing Application (<Code>T1190</Code>). The report shows which profiled threat actors are publicly documented using those techniques against organizations in your sector.</>,
   },
   {
     title: 'Stage 3 — Fix verification',
@@ -22,7 +23,7 @@ const STAGES = [
   },
   {
     title: 'Stage 4 — Evidence generation',
-    body: 'Verified findings are compiled into a report containing the finding, its CWE/CVE references, mapped ATT&CK technique IDs, the associated threat actor documentation, the verification result, and mappings to relevant compliance frameworks (OWASP Top 10, PCI DSS, SOC 2 control areas). The report is designed to serve as remediation evidence for audits and vendor security reviews.',
+    body: <>Verified findings are compiled into a report containing the finding, its <Code>CWE</Code>/<Code>CVE</Code> references, mapped ATT&CK technique IDs, the associated threat actor documentation, the verification result, and mappings to relevant compliance frameworks (<Code>OWASP Top 10</Code>, <Code>PCI DSS</Code>, <Code>SOC 2</Code> control areas). The report is designed to serve as remediation evidence for audits and vendor security reviews.</>,
   },
 ];
 

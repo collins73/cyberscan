@@ -28,7 +28,9 @@ export default function ScopeLimits() {
       </ul>
       <p className="text-slate-400 text-sm leading-relaxed mt-4">
         If you find a case where a "Verified" finding remains exploitable within our stated scope, we want to know.
-        Responsible disclosure reports are welcome through our security contact, and we credit reporters who consent.
+        Responsible disclosure reports go to{' '}
+        <a href="mailto:collinsd73@gmail.com" className="text-cyan-400 hover:underline">collinsd73@gmail.com</a>{' '}
+        and we credit reporters who consent.
       </p>
     </section>
   );

@@ -383,7 +383,7 @@ export default function Landing() {
           <p>The Verification Layer for AI-Generated Code</p>
           <div className="flex justify-center gap-5 mt-3">
             <button onClick={() => navigate('/Security')} className="text-slate-500 hover:text-cyan-400 transition-colors">How We Handle Your Code</button>
-            <button onClick={() => navigate('/Methodology')} className="text-slate-500 hover:text-cyan-400 transition-colors">Methodology</button>
+            <button onClick={() => navigate('/methodology')} className="text-slate-500 hover:text-cyan-400 transition-colors">Methodology</button>
             <button onClick={() => navigate('/SampleReport')} className="text-slate-500 hover:text-cyan-400 transition-colors">Sample Report</button>
           </div>
           <p className="mt-2">© {new Date().getFullYear()} Demayne Collins. All rights reserved.</p>

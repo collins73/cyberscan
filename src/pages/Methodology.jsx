@@ -4,6 +4,7 @@ import { Shield, ArrowLeft, Target, Scale, MessageCircle, HelpCircle } from 'luc
 import DataSources from '../components/methodology/DataSources';
 import VerificationPipeline from '../components/methodology/VerificationPipeline';
 import ScopeLimits from '../components/methodology/ScopeLimits';
+import Code from '../components/methodology/Code';
 
 const ACTOR_PROFILE_POINTS = [
   'The MITRE ATT&CK techniques publicly attributed to the group',
@@ -122,7 +123,7 @@ export default function Methodology() {
           <div className="space-y-3 mb-4">
             {COMPLIANCE.map(c => (
               <div key={c.name} className="bg-slate-900/60 border border-slate-800 rounded-xl p-4">
-                <p className="text-cyan-400 font-semibold text-sm mb-1">{c.name}</p>
+                <p className="text-sm mb-1.5"><Code>{c.name}</Code></p>
                 <p className="text-slate-300 text-sm leading-relaxed">{c.desc}</p>
               </div>
             ))}
@@ -154,7 +155,9 @@ export default function Methodology() {
           </div>
           <p className="text-slate-400 text-sm leading-relaxed">
             We consider this page a living document and expect it to be scrutinized. Methodology questions,
-            corrections, and challenges are welcome. We would rather narrow a claim than defend an inflated one.
+            corrections, and challenges:{' '}
+            <a href="mailto:collinsd73@gmail.com" className="text-cyan-400 hover:underline">collinsd73@gmail.com</a>.
+            We would rather narrow a claim than defend an inflated one.
           </p>
         </section>
 
