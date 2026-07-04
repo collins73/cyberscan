@@ -16,11 +16,15 @@ const SECTIONS = [
     content: [
       {
         type: 'para',
-        text: 'CodeGuard is an AI-powered security analysis platform designed to help developers and security teams identify and fix vulnerabilities in their code. It connects directly to your GitHub repositories or accepts manual code input, then uses advanced AI to detect security issues, generate automatic fixes, and monitor your overall security posture.'
+        text: 'CodeGuard is the verification layer for AI-generated code. Finding a vulnerability tells you a door exists — verifying a fix tells you the door is actually closed. CodeGuard sits after detection and remediation in your workflow: after a fix is applied (by a developer, an AI assistant like Copilot Autofix, or another tool), it independently verifies that the remediated code path no longer remains susceptible to the specific adversary techniques associated with that vulnerability class.'
       },
       {
         type: 'para',
-        text: 'This manual walks you through every feature of the platform so you can get the most out of CodeGuard.'
+        text: 'It connects directly to your GitHub repositories or accepts manual code input, detects security issues, replays attack chains mapped to documented threat actors (APT28, Lazarus Group, FIN7) using MITRE ATT&CK techniques, opens hardening pull requests when a fix fails, and generates audit-ready evidence for SOC 2, PCI DSS, and OWASP reviews.'
+      },
+      {
+        type: 'para',
+        text: 'This manual walks you through every feature of the platform so you can get the most out of CodeGuard. For a full explanation of our adversary emulation methodology, see Section 13 or the public Methodology page.'
       }
     ]
   },
@@ -342,6 +346,44 @@ const SECTIONS = [
         ]
       }
     ]
+  },
+  {
+    id: 'methodology',
+    title: '13. Verification Methodology & Scope',
+    icon: Shield,
+    color: 'violet',
+    content: [
+      {
+        type: 'para',
+        text: 'CodeGuard\'s analysis runs in four stages. All threat actor intelligence comes from public, citable sources: MITRE ATT&CK®, CVE/NVD, CWE, and public advisories (CISA, vendor threat research). No classified, proprietary, or non-public intelligence is used.'
+      },
+      {
+        type: 'steps',
+        items: [
+          'Detection and classification — Static analysis identifies findings and classifies each against CWE, with a CVSS score and associated CVE references for known-vulnerable dependencies.',
+          'Technique mapping — Each finding\'s weakness class is mapped to the MITRE ATT&CK techniques it enables (e.g., SQL injection / CWE-89 maps to Exploit Public-Facing Application / T1190), plus the threat actors publicly documented using them.',
+          'Fix verification — After a fix is applied, CodeGuard re-analyzes the remediated code path and checks path closure (does the unsafe pattern still exist?), variant susceptibility (are equivalent exploit variants still open?), and regression scope (did the fix introduce new findings?).',
+          'Evidence generation — Verified findings compile into a report with CWE/CVE references, ATT&CK technique IDs, verification results, and mappings to OWASP Top 10, PCI DSS, and SOC 2 control areas.',
+        ]
+      },
+      {
+        type: 'heading',
+        text: 'What "Verified" Does NOT Mean'
+      },
+      {
+        type: 'list',
+        items: [
+          'Verification is static-analysis-based — it is not a penetration test and does not replace one.',
+          'Verification is scoped to the mapped techniques — it does not assert your application is secure in any absolute sense.',
+          'Coverage is bounded by detection — runtime misconfigurations, business logic abuse, and environment-level issues are out of scope.',
+          'Threat actor mappings are documentation, not attribution — they describe documented adversary capability, not activity against your organization.',
+        ]
+      },
+      {
+        type: 'note',
+        text: 'The full, scrutinizable methodology is published at /methodology. Responsible disclosure and methodology questions: collinsd73@gmail.com. MITRE ATT&CK® is a registered trademark of The MITRE Corporation; CodeGuard is not affiliated with or endorsed by MITRE, NIST, or any government agency.'
+      }
+    ]
   }
 ];
 
@@ -437,7 +479,7 @@ export default function OperationsManual() {
         <body>
           <div class="header">
             <h1>🛡️ CodeGuard — Operations Manual</h1>
-            <p class="subtitle">End-User Guide · Version 1.0 · ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+            <p class="subtitle">End-User Guide · Version 1.1 · ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
           </div>
           <div id="pdf-body"></div>
           <script>
@@ -485,7 +527,7 @@ export default function OperationsManual() {
       .subtitle { font-size: 10pt; color: #6b7280; margin-bottom: 24px; }
     </style></head><body>
     <h1>🛡️ CodeGuard — Operations Manual</h1>
-    <p class="subtitle">End-User Guide &nbsp;·&nbsp; Version 1.0 &nbsp;·&nbsp; ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>`;
+    <p class="subtitle">End-User Guide &nbsp;·&nbsp; Version 1.1 &nbsp;·&nbsp; ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>`;
 
     SECTIONS.forEach(sec => {
       docContent += `<h2>${sec.title}</h2>`;
@@ -531,7 +573,7 @@ export default function OperationsManual() {
             </div>
             <div>
               <h1 className="text-2xl font-bold text-white">Operations Manual</h1>
-              <p className="text-slate-400 text-sm">CodeGuard End-User Guide · v1.0</p>
+              <p className="text-slate-400 text-sm">CodeGuard End-User Guide · v1.1</p>
             </div>
           </div>
           <div className="flex gap-2">
@@ -587,7 +629,7 @@ export default function OperationsManual() {
 
         {/* Footer */}
         <div className="mt-10 text-center text-slate-600 text-sm pb-10">
-          <p>CodeGuard Operations Manual · Version 1.0</p>
+          <p>CodeGuard Operations Manual · Version 1.1</p>
           <p className="mt-1">© {new Date().getFullYear()} Demayne Collins. All rights reserved.</p>
         </div>
       </div>
