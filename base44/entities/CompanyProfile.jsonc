@@ -1,0 +1,57 @@
+{
+  "name": "CompanyProfile",
+  "type": "object",
+  "properties": {
+    "company_name": {
+      "type": "string",
+      "description": "Legal company name"
+    },
+    "sdvosb_certified": {
+      "type": "boolean",
+      "default": true,
+      "description": "SDVOSB certification status"
+    },
+    "uei": {
+      "type": "string",
+      "description": "Unique Entity Identifier (SAM.gov)"
+    },
+    "cage_code": {
+      "type": "string",
+      "description": "CAGE code"
+    },
+    "naics_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "NAICS codes"
+    },
+    "overview": {
+      "type": "string",
+      "description": "Company overview paragraph"
+    },
+    "contact_email": {
+      "type": "string",
+      "description": "Business contact email"
+    },
+    "contact_phone": {
+      "type": "string",
+      "description": "Business contact phone"
+    },
+    "website": {
+      "type": "string",
+      "description": "Company website URL"
+    }
+  },
+  "required": [
+    "company_name"
+  ],
+  "rls": {
+    "read": true,
+    "write": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

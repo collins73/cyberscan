@@ -7,6 +7,7 @@ import {
 } from '@/components/ui/select';
 import { Shield, Copy, Check, Terminal, KeyRound, Github, Loader2, ArrowLeft, LayoutDashboard } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import SDVOSBBadge from '@/components/government/SDVOSBBadge';
 
 // Developer Portal v1.0
 
@@ -275,6 +276,14 @@ export default function DeveloperPortal() {
                     </li>
                   ))}
                 </ul>
+                {tier.name === 'Team' && (
+                  <p className="text-amber-400/90 text-xs mt-4 pt-3 border-t border-slate-800">
+                    Government purchasing paths available — SDVOSB set-aside eligible.{' '}
+                    <button onClick={() => navigate('/Government')} className="underline hover:text-amber-300">
+                      Government &amp; Defense →
+                    </button>
+                  </p>
+                )}
               </div>
             ))}
           </div>
@@ -287,6 +296,7 @@ export default function DeveloperPortal() {
 
         {/* Footer */}
         <footer className="border-t border-slate-800 pt-8 text-center text-slate-500 text-sm">
+          <SDVOSBBadge className="mb-3" />
           <p>Built by RebelAgents</p>
         </footer>
       </div>

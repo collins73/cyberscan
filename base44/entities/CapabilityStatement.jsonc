@@ -1,0 +1,47 @@
+{
+  "name": "CapabilityStatement",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Document title"
+    },
+    "company_overview": {
+      "type": "string",
+      "description": "Company overview section"
+    },
+    "sdvosb_status": {
+      "type": "string",
+      "description": "SDVOSB status statement"
+    },
+    "core_competencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Core competency bullet points"
+    },
+    "differentiators": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Differentiator bullet points"
+    },
+    "contact_info": {
+      "type": "string",
+      "description": "Contact information block"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": true,
+    "write": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -19,6 +19,7 @@ import PRIntegration from './pages/PRIntegration';
 import SampleReport from './pages/SampleReport';
 import Security from './pages/Security';
 import Methodology from './pages/Methodology';
+import Government from './pages/Government';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 
@@ -30,7 +31,7 @@ const LayoutWrapper = ({ children, currentPageName }) => Layout ?
   <Layout currentPageName={currentPageName}>{children}</Layout>
   : <>{children}</>;
 
-const PUBLIC_PATHS = ['/DeveloperPortal', '/SampleReport', '/Security', '/Methodology', '/methodology'];
+const PUBLIC_PATHS = ['/DeveloperPortal', '/SampleReport', '/Security', '/Methodology', '/methodology', '/Government'];
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, isAuthenticated, navigateToLogin } = useAuth();
@@ -44,6 +45,7 @@ const AuthenticatedApp = () => {
         <Route path="/Security" element={<Security />} />
         <Route path="/Methodology" element={<Methodology />} />
         <Route path="/methodology" element={<Methodology />} />
+        <Route path="/Government" element={<Government />} />
       </Routes>
     );
   }
@@ -95,6 +97,7 @@ const AuthenticatedApp = () => {
       <Route path="/Security" element={<Security />} />
       <Route path="/Methodology" element={<Methodology />} />
       <Route path="/methodology" element={<Methodology />} />
+      <Route path="/Government" element={<Government />} />
       <Route path="/Landing" element={<Landing />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>

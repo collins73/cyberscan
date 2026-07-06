@@ -1,0 +1,48 @@
+{
+  "name": "GovLead",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string",
+      "description": "Requester full name"
+    },
+    "email": {
+      "type": "string",
+      "description": "Requester email"
+    },
+    "organization": {
+      "type": "string",
+      "description": "Agency or company name"
+    },
+    "role_title": {
+      "type": "string",
+      "description": "Requester role/title"
+    },
+    "message": {
+      "type": "string",
+      "description": "Request details"
+    }
+  },
+  "required": [
+    "full_name",
+    "email"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
