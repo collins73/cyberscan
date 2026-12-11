@@ -79,13 +79,16 @@ export default function AIRemediationAssistant({ vulnerability, codeSnippet, onC
   const [fullPatchedFile, setFullPatchedFile] = useState(null);
   const [activeTab, setActiveTab] = useState('patch');
 
+  const [error, setError] = useState(null);
+
   const generateRemediation = async () => {
     setIsLoading(true);
+    setError(null);
     try {
       const response = await base44.functions.invoke('remediateVulnerability', { action: 'remediate', vulnerability, codeSnippet });
       setRemediation(response.data.remediation);
-    } catch (error) {
-      console.error('Remediation generation failed:', error);
+    } catch (err) {
+      setError(err.response?.data?.error || 'Patch generation failed. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -103,8 +106,8 @@ export default function AIRemediationAssistant({ vulnerability, codeSnippet, onC
       });
       setFullPatchedFile(response.data.patched_file);
       setActiveTab('full');
-    } catch (error) {
-      console.error('Full patch generation failed:', error);
+    } catch (err) {
+      alert(err.response?.data?.error || 'Full patch generation failed. Please try again.');
     } finally {
       setIsGeneratingFull(false);
     }
@@ -405,6 +408,13 @@ export default function AIRemediationAssistant({ vulnerability, codeSnippet, onC
               </div>
             </div>
           </>
+        ) : error ? (
+          <div className="flex flex-col items-center justify-center py-16 px-6 text-center">
+            <AlertTriangle className="w-12 h-12 text-red-400 mb-4" />
+            <p className="text-white font-semibold mb-2">Couldn't generate a patch</p>
+            <p className="text-slate-400 text-sm mb-5">{error}</p>
+            <Button onClick={generateRemediation} className="bg-gradient-to-r from-purple-500 to-pink-500 text-white">Try Again</Button>
+          </div>
         ) : null}
       </motion.div>
     </motion.div>
