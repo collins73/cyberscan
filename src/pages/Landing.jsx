@@ -11,6 +11,7 @@ import FounderSection from '../components/landing/FounderSection';
 import ComparisonSection from '../components/landing/ComparisonSection';
 import SegmentsSection from '../components/landing/SegmentsSection';
 import SDVOSBBadge from '../components/government/SDVOSBBadge';
+import PricingPlans from '@/components/pricing/PricingPlans';
 
 const STEPS = [
   {
@@ -148,6 +149,12 @@ export default function Landing() {
               </span>
             </div>
             <div className="flex items-center gap-2">
+              <a
+                href="#pricing"
+                className="flex items-center gap-1.5 text-slate-400 hover:text-cyan-400 text-sm transition-colors"
+              >
+                Pricing
+              </a>
               <button
                 onClick={() => navigate('/OperationsManual')}
                 className="flex items-center gap-1.5 text-slate-400 hover:text-cyan-400 text-sm transition-colors"
@@ -341,6 +348,13 @@ export default function Landing() {
 
         {/* Comparison */}
         <ComparisonSection />
+
+        {/* Pricing */}
+        <section id="pricing" className="max-w-6xl mx-auto px-6 py-20 scroll-mt-20">
+          <h2 className="text-3xl md:text-4xl font-bold mb-3 text-center">Plans &amp; Pricing</h2>
+          <p className="text-slate-400 text-center mb-12">Start with a 60-day free trial. Upgrade anytime.</p>
+          <PricingPlans />
+        </section>
 
         {/* Founder credibility */}
         <FounderSection />
