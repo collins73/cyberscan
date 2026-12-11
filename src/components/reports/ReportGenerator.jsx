@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { Button } from "@/components/ui/button";
 import { FileText, FileSpreadsheet, Download } from 'lucide-react';
 import { format } from 'date-fns';
+import escapeHtml from '@/lib/escapeHtml';
 
 export default function ReportGenerator({ scanData }) {
   const printRef = useRef();
@@ -87,7 +88,7 @@ export default function ReportGenerator({ scanData }) {
       <html>
       <head>
         <meta charset="UTF-8">
-        <title>CyberScan Security Report - ${file_name}</title>
+        <title>CyberScan Security Report - ${escapeHtml(file_name)}</title>
         <style>
           * {
             margin: 0;
@@ -295,11 +296,11 @@ export default function ReportGenerator({ scanData }) {
             </div>
             <div class="info-item">
               <span class="info-label">File Name:</span>
-              <span class="info-value">${file_name}</span>
+              <span class="info-value">${escapeHtml(file_name)}</span>
             </div>
             <div class="info-item">
               <span class="info-label">Language:</span>
-              <span class="info-value">${language || 'Unknown'}</span>
+              <span class="info-value">${escapeHtml(language || 'Unknown')}</span>
             </div>
             <div class="info-item">
               <span class="info-label">Scan Duration:</span>
@@ -314,7 +315,7 @@ export default function ReportGenerator({ scanData }) {
 
         <div class="score-section">
           <div style="display: flex; flex-direction: column; align-items: center;">
-            <div class="score-circle">${overall_score}</div>
+            <div class="score-circle">${escapeHtml(overall_score)}</div>
             <h3 style="color: #0f172a; margin-bottom: 5px;">Overall Security Score</h3>
             <p style="color: #64748b;">Out of 100</p>
           </div>
@@ -345,34 +346,34 @@ export default function ReportGenerator({ scanData }) {
           ${vulnerabilities && vulnerabilities.length > 0 ? vulnerabilities.map((vuln, index) => `
             <div class="vulnerability">
               <div class="vuln-header">
-                <div class="vuln-title">${index + 1}. ${vuln.title}</div>
+                <div class="vuln-title">${index + 1}. ${escapeHtml(vuln.title)}</div>
                 <div class="vuln-severity" style="background-color: ${getSeverityColor(vuln.severity)}">
-                  ${vuln.severity}
+                  ${escapeHtml(vuln.severity)}
                 </div>
               </div>
               
               ${vuln.line_number ? `
                 <div class="vuln-section">
                   <div class="vuln-section-title">📍 Location:</div>
-                  <div class="vuln-section-content">Line ${vuln.line_number}</div>
+                  <div class="vuln-section-content">Line ${escapeHtml(vuln.line_number)}</div>
                 </div>
               ` : ''}
 
               <div class="vuln-section">
                 <div class="vuln-section-title">📋 Description:</div>
-                <div class="vuln-section-content">${vuln.description}</div>
+                <div class="vuln-section-content">${escapeHtml(vuln.description)}</div>
               </div>
 
               ${vuln.code_example ? `
                 <div class="vuln-section">
                   <div class="vuln-section-title">💻 Vulnerable Code:</div>
-                  <div class="code-block">${vuln.code_example.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
+                  <div class="code-block">${escapeHtml(vuln.code_example)}</div>
                 </div>
               ` : ''}
 
               <div class="vuln-section">
                 <div class="vuln-section-title">✅ Recommendation:</div>
-                <div class="recommendation">${vuln.recommendation}</div>
+                <div class="recommendation">${escapeHtml(vuln.recommendation)}</div>
               </div>
             </div>
           `).join('') : '<p style="text-align: center; color: #64748b; padding: 40px;">No vulnerabilities detected.</p>'}

@@ -2,6 +2,7 @@ import React from 'react';
 import { Button } from "@/components/ui/button";
 import { FileText, FileSpreadsheet } from 'lucide-react';
 import { format } from 'date-fns';
+import escapeHtml from '@/lib/escapeHtml';
 
 export default function AnalyticsReport({ scans, metrics }) {
   const generateAnalyticsCSV = () => {
@@ -281,7 +282,7 @@ export default function AnalyticsReport({ scans, metrics }) {
           ${vulnTypes.map((vuln, index) => `
             <tr>
               <td><strong>${index + 1}</strong></td>
-              <td>${vuln.type}</td>
+              <td>${escapeHtml(vuln.type)}</td>
               <td>${vuln.count}</td>
             </tr>
           `).join('')}
@@ -299,9 +300,9 @@ export default function AnalyticsReport({ scans, metrics }) {
           ${scans.slice(0, 20).map(scan => `
             <tr>
               <td>${format(new Date(scan.created_date), 'MMM d, yyyy HH:mm')}</td>
-              <td>${scan.file_name}</td>
-              <td>${scan.language || 'Unknown'}</td>
-              <td><strong>${scan.overall_score}</strong></td>
+              <td>${escapeHtml(scan.file_name)}</td>
+              <td>${escapeHtml(scan.language || 'Unknown')}</td>
+              <td><strong>${escapeHtml(scan.overall_score)}</strong></td>
               <td>${scan.vulnerabilities?.length || 0}</td>
             </tr>
           `).join('')}

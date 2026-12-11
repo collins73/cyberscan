@@ -318,7 +318,8 @@ Deno.serve(async (req) => {
       const conn = await base44.asServiceRole.connectors.getCurrentAppUserConnection('69e6ef79b8560c81acb30cf1');
       if (conn?.accessToken) token = conn.accessToken;
     } catch (_) { /* user has not connected their GitHub account */ }
-    if (!token) token = Deno.env.get('GITHUB_TOKEN');
+    // The shared token belongs to the app owner: only admins may fall back to it
+    if (!token && user.role === 'admin') token = Deno.env.get('GITHUB_TOKEN');
     if (!token) {
       return Response.json({ error: 'No GitHub access available. Connect your GitHub account to scan repositories.' }, { status: 500 });
     }

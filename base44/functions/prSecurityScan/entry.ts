@@ -1,4 +1,5 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
+import { getCallerGithubToken } from '../../shared/githubAccess.ts';
 
 const GITHUB_API = 'https://api.github.com';
 
@@ -23,17 +24,23 @@ async function githubFetch(url, accessToken, options = {}) {
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const user = await base44.auth.me();
+    const user = await base44.auth.me().catch((e) => (e.status === 401 ? null : Promise.reject(e)));
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
-    const { accessToken } = await base44.asServiceRole.connectors.getConnection('github');
-
-    // Get watched repos from request body or entity
+    // Only repos the caller has added to their own watch list (admins: any watched repo)
     const body = await req.json().catch(() => ({}));
-    const repoFullNames = body.repos || []; // e.g. ["owner/repo"]
+    const requested = Array.isArray(body.repos) ? body.repos : []; // e.g. ["owner/repo"]
+    const watched = await base44.entities.WatchedRepo.filter({ enabled: true });
+    const allowed = new Set(watched.map(w => w.repo_full_name));
+    const repoFullNames = requested.filter(r => allowed.has(r));
 
     if (!repoFullNames.length) {
       return Response.json({ message: 'No repos configured', scanned: 0 });
+    }
+
+    const accessToken = await getCallerGithubToken(base44, user);
+    if (!accessToken) {
+      return Response.json({ error: 'Connect your GitHub account on the Scanner page to scan pull requests.' }, { status: 403 });
     }
 
     const results = [];

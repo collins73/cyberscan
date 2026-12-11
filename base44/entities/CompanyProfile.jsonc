@@ -32,11 +32,39 @@
     },
     "contact_email": {
       "type": "string",
-      "description": "Business contact email"
+      "description": "Business contact email",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
     },
     "contact_phone": {
       "type": "string",
-      "description": "Business contact phone"
+      "description": "Business contact phone",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
     },
     "website": {
       "type": "string",

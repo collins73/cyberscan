@@ -2,6 +2,7 @@ import React from 'react';
 import { Button } from "@/components/ui/button";
 import { FileText, FileSpreadsheet, Download } from 'lucide-react';
 import { format } from 'date-fns';
+import escapeHtml from '@/lib/escapeHtml';
 
 export default function ComprehensiveReport({ scans, metrics, timeRange }) {
   const generateComprehensivePDF = () => {
@@ -294,7 +295,7 @@ export default function ComprehensiveReport({ scans, metrics, timeRange }) {
             <h3>🔒 Threat Intelligence: Related CVEs</h3>
             <p style="margin: 15px 0;">The following CVE entries correlate with vulnerabilities found in your scans:</p>
             <div style="margin-top: 15px;">
-              ${threatIntel.cveList.map(cve => `<span class="cve-badge">${cve}</span>`).join('')}
+              ${threatIntel.cveList.map(cve => `<span class="cve-badge">${escapeHtml(cve)}</span>`).join('')}
             </div>
             <p style="margin-top: 20px; font-size: 13px; color: #6b7280;">
               <strong>Note:</strong> Visit <a href="https://nvd.nist.gov/" style="color: #06b6d4;">NIST NVD</a> for detailed CVE information and mitigation strategies.
@@ -317,8 +318,8 @@ export default function ComprehensiveReport({ scans, metrics, timeRange }) {
             </div>
             ${group.items.map((v, i) => `
               <div class="timeline-item">
-                <strong>${i + 1}. ${v.title}</strong>
-                <span>📁 ${v.file} &nbsp;|&nbsp; ${v.recommendation ? v.recommendation.substring(0, 120) + (v.recommendation.length > 120 ? '…' : '') : 'See scan details for recommendation.'}</span>
+                <strong>${i + 1}. ${escapeHtml(v.title)}</strong>
+                <span>📁 ${escapeHtml(v.file)} &nbsp;|&nbsp; ${v.recommendation ? escapeHtml(v.recommendation.substring(0, 120) + (v.recommendation.length > 120 ? '…' : '')) : 'See scan details for recommendation.'}</span>
               </div>
             `).join('')}
           </div>
@@ -339,9 +340,9 @@ export default function ComprehensiveReport({ scans, metrics, timeRange }) {
               return `
                 <tr>
                   <td>${format(new Date(scan.created_date), 'MMM d, yyyy HH:mm')}</td>
-                  <td><strong>${scan.file_name}</strong></td>
-                  <td>${scan.language || 'Unknown'}</td>
-                  <td><strong style="color: ${scan.overall_score >= 80 ? '#10b981' : scan.overall_score >= 60 ? '#eab308' : '#ef4444'};">${scan.overall_score}</strong></td>
+                  <td><strong>${escapeHtml(scan.file_name)}</strong></td>
+                  <td>${escapeHtml(scan.language || 'Unknown')}</td>
+                  <td><strong style="color: ${scan.overall_score >= 80 ? '#10b981' : scan.overall_score >= 60 ? '#eab308' : '#ef4444'};">${escapeHtml(scan.overall_score)}</strong></td>
                   <td>${vulns.length}</td>
                   <td class="severity-critical">${critical}</td>
                   <td class="severity-high">${high}</td>

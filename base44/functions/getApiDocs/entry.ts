@@ -21,9 +21,9 @@ Deno.serve(async (req) => {
       {
         path: "/generateApiKey",
         method: "POST",
-        auth_required: false,
-        summary: "Generate a new API key",
-        request_body: { name: "string (required)", owner_email: "string (required)", tier: "string (Free|Pro|Enterprise, default: Free)" },
+        auth_required: true,
+        summary: "Generate a new API key for the signed-in account; tier is set from the account's plan",
+        request_body: { name: "string (required)" },
         response: { api_key: "string", key_id: "string", tier: "string", warning: "string" }
       },
       {

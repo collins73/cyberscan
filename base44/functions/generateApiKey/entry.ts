@@ -1,44 +1,40 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 
+// Signed-in users only. The key's owner is the caller and its tier comes from
+// the caller's active subscription, never from the request.
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') {
-    return new Response(null, {
-      headers: {
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type, Authorization'
-      }
-    });
-  }
-
   if (req.method !== 'POST') {
     return Response.json({ error_code: 'METHOD_NOT_ALLOWED', message: 'Use POST', details: '' }, { status: 405 });
   }
 
   try {
     const base44 = createClientFromRequest(req);
-    const { name, owner_email, tier } = await req.json();
-    if (!name || !owner_email) {
-      return Response.json({ error_code: 'BAD_REQUEST', message: 'name and owner_email are required', details: '' }, { status: 400 });
+    const user = await base44.auth.me().catch((e) => (e.status === 401 ? null : Promise.reject(e)));
+    if (!user) return Response.json({ error_code: 'UNAUTHORIZED', message: 'Sign in to generate an API key', details: '' }, { status: 401 });
+
+    const { name } = await req.json().catch(() => ({}));
+    if (!name || !String(name).trim()) {
+      return Response.json({ error_code: 'BAD_REQUEST', message: 'name is required', details: '' }, { status: 400 });
     }
 
-    // Generate a secure random API key
+    // Entitled tier: any active paid subscription (Pro or Team) unlocks the Pro API tier
+    const subs = await base44.asServiceRole.entities.Subscription.filter({
+      status: 'active',
+      $or: [{ user_id: user.id }, { user_email: user.email }]
+    });
+    const tier = subs && subs.length > 0 ? 'Pro' : 'Free';
+
     const array = new Uint8Array(32);
     crypto.getRandomValues(array);
     const plaintext_key = 'cg_' + Array.from(array).map(b => b.toString(16).padStart(2, '0')).join('');
-
-    // Hash it with SHA-256
-    const encoder = new TextEncoder();
-    const data = encoder.encode(plaintext_key);
-    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(plaintext_key));
     const key_hash = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
 
-    // Store hashed key
     const record = await base44.asServiceRole.entities.ApiKey.create({
       key_hash,
-      name,
-      owner_email,
-      tier: tier || 'Free',
+      name: String(name).trim().slice(0, 100),
+      owner_email: user.email,
+      tier,
       is_active: true,
       last_used_at: new Date().toISOString()
     });
@@ -46,11 +42,9 @@ Deno.serve(async (req) => {
     return Response.json({
       api_key: plaintext_key,
       key_id: record.id,
-      name,
-      tier: tier || 'Free',
+      name: record.name,
+      tier,
       warning: 'Store this key securely. It cannot be retrieved again.'
-    }, {
-      headers: { 'Access-Control-Allow-Origin': '*', 'Content-Type': 'application/json' }
     });
   } catch (e) {
     return Response.json({ error_code: 'SERVER_ERROR', message: String(e), details: '' }, { status: 500 });

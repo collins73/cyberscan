@@ -1,9 +1,10 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
+import { getCallerGithubToken } from '../../shared/githubAccess.ts';
 
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const user = await base44.auth.me();
+    const user = await base44.auth.me().catch((e) => (e.status === 401 ? null : Promise.reject(e)));
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
     const { repoFullName, filePath, branch, originalCode, vulnerabilities, fileName } = await req.json();
@@ -12,7 +13,15 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Missing required fields: repoFullName, filePath, originalCode, vulnerabilities' }, { status: 400 });
     }
 
-    const { accessToken } = await base44.asServiceRole.connectors.getConnection('github');
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repoFullName) || filePath.split('/').includes('..')) {
+      return Response.json({ error: 'Invalid repository or file path' }, { status: 400 });
+    }
+
+    // Acts with the caller's own GitHub account, so they can only change repos they already have access to
+    const accessToken = await getCallerGithubToken(base44, user);
+    if (!accessToken) {
+      return Response.json({ error: 'Connect your GitHub account on the Scanner page before opening auto-fix pull requests.' }, { status: 403 });
+    }
 
     // Step 1: Use LLM to generate the fixed code
     const fixedResult = await base44.asServiceRole.integrations.Core.InvokeLLM({

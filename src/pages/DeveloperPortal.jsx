@@ -13,7 +13,7 @@ import PricingPlans from '@/components/pricing/PricingPlans';
 // Developer Portal v1.0
 
 const ENDPOINTS = [
-  { method: 'POST', path: '/functions/generateApiKey', desc: 'Generate a new API key for a given tier.' },
+  { method: 'POST', path: '/functions/generateApiKey', desc: 'Generate a new API key for your signed-in account (tier follows your plan).' },
   { method: 'POST', path: '/functions/scanCodeApi', desc: 'Scan a code snippet for vulnerabilities.' },
   { method: 'POST', path: '/functions/scanRepositoryApi', desc: 'Scan a full GitHub repository.' },
   { method: 'POST', path: '/functions/scanApiSecurity', desc: 'Run OWASP API security checks.' },
@@ -69,26 +69,26 @@ function CodeBlock({ code, label }) {
 
 export default function DeveloperPortal() {
   const navigate = useNavigate();
-  const [form, setForm] = useState({ name: '', email: '', tier: 'Free' });
+  const [form, setForm] = useState({ name: '' });
   const [generatedKey, setGeneratedKey] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [keyCopied, setKeyCopied] = useState(false);
 
   const handleGenerate = async () => {
-    if (!form.name || !form.email) {
-      setError('Key name and email are required.');
+    if (!form.name) {
+      setError('Key name is required.');
+      return;
+    }
+    if (!(await base44.auth.isAuthenticated())) {
+      base44.auth.redirectToLogin(window.location.href);
       return;
     }
     setError('');
     setLoading(true);
     setGeneratedKey('');
     try {
-      const res = await base44.functions.invoke('generateApiKey', {
-        name: form.name,
-        owner_email: form.email,
-        tier: form.tier,
-      });
+      const res = await base44.functions.invoke('generateApiKey', { name: form.name });
       const key = res?.data?.api_key || res?.data?.key || res?.data?.apiKey;
       if (key) {
         setGeneratedKey(key);
@@ -156,23 +156,9 @@ export default function DeveloperPortal() {
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 className="bg-slate-950 border-slate-700 text-white placeholder:text-slate-500"
               />
-              <Input
-                type="email"
-                placeholder="Email"
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="bg-slate-950 border-slate-700 text-white placeholder:text-slate-500"
-              />
-              <Select value={form.tier} onValueChange={(v) => setForm({ ...form, tier: v })}>
-                <SelectTrigger className="bg-slate-950 border-slate-700 text-white">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="Free">Free</SelectItem>
-                  <SelectItem value="Pro">Pro</SelectItem>
-                  <SelectItem value="Enterprise">Enterprise</SelectItem>
-                </SelectContent>
-              </Select>
+              <p className="md:col-span-2 text-slate-400 text-sm self-center">
+                The key is issued to your signed-in account. Its tier follows your plan: Free, or Pro with an active paid subscription.
+              </p>
             </div>
             <Button
               onClick={handleGenerate}
