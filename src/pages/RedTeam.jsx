@@ -11,6 +11,7 @@ import { useNavigate } from 'react-router-dom';
 import RedTeamMetrics from '../components/redteam/RedTeamMetrics';
 import VulnerabilityTable from '../components/redteam/VulnerabilityTable';
 import ExploitSimulator from '../components/redteam/ExploitSimulator';
+import NavAuthButton from '@/components/landing/NavAuthButton';
 
 export default function RedTeam() {
   const navigate = useNavigate();
@@ -108,6 +109,7 @@ export default function RedTeam() {
                 <Button onClick={exportCSV} className="bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white font-semibold">
                   <Download className="w-4 h-4 mr-2" /> Export CSV
                 </Button>
+                <NavAuthButton />
               </div>
             </div>
           </div>

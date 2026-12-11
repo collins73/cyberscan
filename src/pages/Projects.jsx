@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { useNavigate } from 'react-router-dom';
 import ProjectForm from '../components/projects/ProjectForm';
 import ProjectDebtChart from '../components/projects/ProjectDebtChart';
+import NavAuthButton from '@/components/landing/NavAuthButton';
 
 export default function Projects() {
   const navigate = useNavigate();
@@ -101,6 +102,7 @@ export default function Projects() {
                 <Button onClick={() => setShowForm(true)} className="bg-gradient-to-r from-violet-600 to-indigo-500 hover:from-violet-700 hover:to-indigo-600 text-white font-semibold">
                   <Plus className="w-4 h-4 mr-2" /> New Project
                 </Button>
+                <NavAuthButton />
               </div>
             </div>
           </div>
