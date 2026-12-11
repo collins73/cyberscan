@@ -196,7 +196,7 @@ Also provide an overall security score from 0-100 (100 being most secure).`,
     const enrichmentPromises = vulnerabilities.map(async (vuln) => {
       try {
         const threatIntel = await base44.integrations.Core.InvokeLLM({
-          ...llmParams,
+          model: 'gemini_3_flash',
           add_context_from_internet: true,
           prompt: `You are a cybersecurity threat intelligence analyst. Research the following vulnerability type and provide comprehensive threat intelligence.
 

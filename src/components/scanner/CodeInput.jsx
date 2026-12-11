@@ -11,7 +11,7 @@ const MODELS = [
   { value: 'automatic', label: 'Auto (Default)', description: 'GPT-4o-mini' },
   { value: 'claude_sonnet_4_6', label: 'Claude Sonnet', description: 'High quality · more credits' },
   { value: 'claude_opus_4_6', label: 'Claude Opus', description: 'Highest quality · most credits' },
-  { value: 'gpt_5', label: 'GPT-5', description: 'High quality · more credits' },
+  { value: 'gpt_5_4', label: 'GPT-5', description: 'High quality · more credits' },
 ];
 
 const ACCEPTED_EXTENSIONS = '.js,.jsx,.ts,.tsx,.py,.java,.cpp,.c,.go,.rb,.php,.html,.css,.json,.yaml,.yml,.sh,.sql,.swift,.kt,.rs';
