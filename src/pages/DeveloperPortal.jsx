@@ -96,7 +96,7 @@ export default function DeveloperPortal() {
         setError('Key generated, but no key value was returned.');
       }
     } catch (e) {
-      setError(e?.message || 'Failed to generate API key.');
+      setError(e?.response?.data?.message || e?.message || 'Failed to generate API key.');
     }
     setLoading(false);
   };
@@ -127,7 +127,7 @@ export default function DeveloperPortal() {
         </div>
       </nav>
 
-      <div className="max-w-5xl mx-auto px-6 py-16">
+      <div className="max-w-6xl mx-auto px-6 py-16">
         {/* Hero */}
         <header className="text-center mb-16">
           <div className="inline-flex items-center gap-2 mb-5">
@@ -157,7 +157,7 @@ export default function DeveloperPortal() {
                 className="bg-slate-950 border-slate-700 text-white placeholder:text-slate-500"
               />
               <p className="md:col-span-2 text-slate-400 text-sm self-center">
-                The key is issued to your signed-in account. Its tier follows your plan: Free, or Pro with an active paid subscription.
+                The key is issued to your signed-in account. Its tier follows your plan: Free during your 60-day trial, Pro with Premium or Pro, Enterprise with Enterprise.
               </p>
             </div>
             <Button
@@ -235,7 +235,7 @@ export default function DeveloperPortal() {
         </section>
 
         {/* Pricing */}
-        <section className="mb-16">
+        <section id="pricing" className="mb-16">
           <h2 className="text-2xl font-bold mb-6 text-center">Pricing</h2>
           <PricingPlans />
           <p className="text-slate-500 text-xs text-center mt-6 max-w-2xl mx-auto">

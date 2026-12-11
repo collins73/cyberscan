@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
+import { inFreeTrial, TRIAL_DAYS } from '../../shared/subscriptions.ts';
 
 // Signed-in users only. The key's owner is the caller and its tier comes from
 // the caller's active subscription, never from the request.
@@ -17,12 +18,16 @@ Deno.serve(async (req) => {
       return Response.json({ error_code: 'BAD_REQUEST', message: 'name is required', details: '' }, { status: 400 });
     }
 
-    // Entitled tier: any active paid subscription (Pro or Team) unlocks the Pro API tier
+    // Entitled tier: Enterprise plan → Enterprise API tier, Premium/Pro → Pro, otherwise Free (trial only)
     const subs = await base44.asServiceRole.entities.Subscription.filter({
       status: 'active',
       $or: [{ user_id: user.id }, { user_email: user.email }]
     });
-    const tier = subs && subs.length > 0 ? 'Pro' : 'Free';
+    const plan = subs?.[0]?.tier;
+    const tier = plan === 'Enterprise' ? 'Enterprise' : plan ? 'Pro' : 'Free';
+    if (tier === 'Free' && !inFreeTrial(user)) {
+      return Response.json({ error_code: 'TRIAL_ENDED', message: `Your ${TRIAL_DAYS}-day free trial has ended. Upgrade to a paid plan to create API keys.`, details: '' }, { status: 403 });
+    }
 
     const array = new Uint8Array(32);
     crypto.getRandomValues(array);

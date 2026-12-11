@@ -5,12 +5,14 @@
     "tier": {
       "type": "string",
       "enum": [
+        "Premium",
         "Pro",
-        "Team"
+        "Enterprise"
       ],
       "enumColors": [
         "blue",
-        "purple"
+        "purple",
+        "pink"
       ],
       "description": "Paid plan"
     },
