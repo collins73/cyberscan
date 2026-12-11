@@ -1,0 +1,41 @@
+{
+  "name": "Subscription Payments",
+  "description": "Activates paid subscriptions and marks canceled ones",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "subscription_payments",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "sync_subscriptions": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "syncSubscriptions",
+            "args": {
+              "event_type": "${ .trigger.event_type }",
+              "subscription_id": "${ .trigger.subscription_id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Update subscriptions",
+            "description": "Activate or cancel"
+          }
+        }
+      }
+    ]
+  },
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "app_payment",
+      "events": [
+        "payment_succeeded",
+        "subscription_canceled"
+      ]
+    }
+  }
+}

@@ -6,6 +6,7 @@
 // PUBLIC by design: storefront buyers often have no account, so never 401 here.
 
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.54";
+import { TIERS } from "../../shared/subscriptions.ts";
 
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") {
@@ -19,17 +20,24 @@ Deno.serve(async (req: Request) => {
   // for a fixed-entitlement product hard-code 1. Add `recurring` to an item to sell a subscription.
   // `success_path` must be a real, publicly reachable route: `/ThankYou`, not `/thank-you`.
   const productId = String(body.productId ?? "");
-  const items = [{ name: "Purchase", amount: 0, quantity: 1 }]; // TODO: from your trusted product source
+  const tier = TIERS[productId];
+  if (!tier) return Response.json({ error: "Unknown plan" }, { status: 400 });
+  const items = [{ name: tier.name, amount: tier.amount, quantity: 1, recurring: { frequency: "month" } }];
   const success_path = "/ThankYou";
+  const user = await base44.auth.me().catch(() => null);
   // ===== END APP-SPECIFIC =====
 
   try {
     const checkout = await base44.asServiceRole.payments.createCheckout({ items, success_path });
 
     // ===== APP-SPECIFIC =====
-    // Save a purchase record for `checkout.checkout_id` BEFORE returning: what it unlocks, for whom,
-    // `status: "pending"` (RLS: only admins write it). The Thank You page and the payment workflow
-    // find the purchase by this id, so a checkout with no record can never be granted.
+    await base44.asServiceRole.entities.Subscription.create({
+      tier: productId,
+      checkout_id: checkout.checkout_id,
+      status: "pending",
+      user_id: user?.id || null,
+      user_email: user?.email || null,
+    });
     // ===== END APP-SPECIFIC =====
 
     return Response.json({ redirectUrl: checkout.redirect_url });

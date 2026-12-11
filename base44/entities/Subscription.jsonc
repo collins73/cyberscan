@@ -1,0 +1,92 @@
+{
+  "name": "Subscription",
+  "type": "object",
+  "properties": {
+    "tier": {
+      "type": "string",
+      "enum": [
+        "Pro",
+        "Team"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "description": "Paid plan"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "Subscriber's user id (when signed in at checkout)"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "Subscriber's email"
+    },
+    "checkout_id": {
+      "type": "string",
+      "description": "Checkout that created this subscription"
+    },
+    "subscription_id": {
+      "type": "string",
+      "description": "Payment provider subscription id"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "active",
+        "canceled"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "gray"
+      ],
+      "default": "pending"
+    },
+    "cancel_at_period_end": {
+      "type": "boolean",
+      "default": false
+    },
+    "paid_until": {
+      "type": "string",
+      "description": "End of the current paid period"
+    }
+  },
+  "required": [
+    "tier",
+    "checkout_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

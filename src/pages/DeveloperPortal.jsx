@@ -8,6 +8,7 @@ import {
 import { Shield, Copy, Check, Terminal, KeyRound, Github, Loader2, ArrowLeft, LayoutDashboard } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import SDVOSBBadge from '@/components/government/SDVOSBBadge';
+import PricingPlans from '@/components/pricing/PricingPlans';
 
 // Developer Portal v1.0
 
@@ -21,11 +22,6 @@ const ENDPOINTS = [
   { method: 'GET', path: '/functions/listScans', desc: 'List all scans for your API key.' },
 ];
 
-const PRICING = [
-  { name: 'Free', price: '$0', per: '/mo', limit: 'Find issues', features: ['Vulnerability detection', 'Basic threat actor mapping', 'OWASP Top 10 categorization', 'Community support'], accent: 'border-slate-700' },
-  { name: 'Pro', price: '$19', per: '/dev/mo', limit: 'Verify every fix', features: ['Everything in Free', 'Fix verification against mapped TTPs', 'PR-attached verification comments', 'Priority support'], accent: 'border-cyan-500/50', highlighted: true },
-  { name: 'Team', price: '$49', per: '/dev/mo', limit: 'Evidence at scale', features: ['Everything in Pro', 'Audit-ready report exports', 'Compliance mapping (OWASP, PCI DSS, SOC 2)', 'Multi-repo dashboards'], accent: 'border-violet-500/50' },
-];
 
 const CURL_EXAMPLE = `curl -X POST https://your-app.base44.app/functions/scanCodeApi \\
   -H "Authorization: Bearer YOUR_API_KEY" \\
@@ -255,38 +251,7 @@ export default function DeveloperPortal() {
         {/* Pricing */}
         <section className="mb-16">
           <h2 className="text-2xl font-bold mb-6 text-center">Pricing</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {PRICING.map((tier) => (
-              <div
-                key={tier.name}
-                className={`relative bg-slate-900/60 border rounded-2xl p-6 ${tier.accent} ${tier.highlighted ? 'md:-translate-y-2' : ''}`}
-              >
-                {tier.highlighted && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 text-[10px] font-bold tracking-wider text-black bg-cyan-400 rounded-full px-3 py-1">
-                    MOST POPULAR
-                  </span>
-                )}
-                <h3 className="text-lg font-bold mb-1">{tier.name}</h3>
-                <p className="text-3xl font-extrabold mb-1">{tier.price}<span className="text-sm text-slate-500 font-normal">{tier.per}</span></p>
-                <p className="text-cyan-400 text-sm mb-5">{tier.limit}</p>
-                <ul className="space-y-2">
-                  {tier.features.map((f) => (
-                    <li key={f} className="flex items-center gap-2 text-sm text-slate-300">
-                      <Check className="w-4 h-4 text-green-400 flex-shrink-0" /> {f}
-                    </li>
-                  ))}
-                </ul>
-                {tier.name === 'Team' && (
-                  <p className="text-amber-400/90 text-xs mt-4 pt-3 border-t border-slate-800">
-                    Government purchasing paths available — SDVOSB set-aside eligible.{' '}
-                    <button onClick={() => navigate('/Government')} className="underline hover:text-amber-300">
-                      Government &amp; Defense →
-                    </button>
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
+          <PricingPlans />
           <p className="text-slate-500 text-xs text-center mt-6 max-w-2xl mx-auto">
             What "verification" means: CodeGuard tests whether the remediated code path remains susceptible to the
             specific TTPs associated with the mapped CVE. Verification reflects resistance to the tested attack chains
