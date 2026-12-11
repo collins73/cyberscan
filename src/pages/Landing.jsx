@@ -12,6 +12,7 @@ import ComparisonSection from '../components/landing/ComparisonSection';
 import SegmentsSection from '../components/landing/SegmentsSection';
 import SDVOSBBadge from '../components/government/SDVOSBBadge';
 import PricingPlans from '@/components/pricing/PricingPlans';
+import NavAuthButton from '@/components/landing/NavAuthButton';
 
 const STEPS = [
   {
@@ -168,6 +169,7 @@ export default function Landing() {
               >
                 <Code className="w-4 h-4" /> Developer API
               </button>
+              <NavAuthButton />
               <Button
                 onClick={() => navigate('/Scanner')}
                 className="bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-bold hover:opacity-90"
