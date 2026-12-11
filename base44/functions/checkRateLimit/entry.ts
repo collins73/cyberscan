@@ -9,6 +9,11 @@ Deno.serve(async (req) => {
 
   try {
     const base44 = createClientFromRequest(req);
+    // Admin-only: rate limits are enforced server-side by the scan functions themselves
+    const user = await base44.auth.me().catch((e) => (e.status === 401 ? null : Promise.reject(e)));
+    if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    if (user.role !== 'admin') return Response.json({ error: 'Forbidden' }, { status: 403 });
+
     const { api_key_id, scan_limit_daily } = await req.json();
     if (!api_key_id) {
       return Response.json({ error_code: 'BAD_REQUEST', message: 'api_key_id required' }, { status: 400 });
