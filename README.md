@@ -203,11 +203,14 @@ jobs:
 
 ## 💰 Pricing
 
-| Tier | Price | Scans/Day | Features |
-|---|---|---|---|
-| **Free** | $0/mo | 10 | Code scanning, repo scanning, basic CWE detection |
-| **Pro** | $19.99/mo | 100 | + API security, compliance reports, bundled with RebelAgents |
-| **Enterprise** | $99.99/mo | 1,000 | + Webhooks, priority scanning, custom frameworks |
+| Plan | Price | Features |
+|---|---|---|
+| **Free** | $0 for 60 days | 60-day free trial: vulnerability detection, basic threat actor mapping, OWASP Top 10 categorization, community support |
+| **Premium** | $19/mo | Everything in Free with no time limit, fix verification against mapped TTPs, PR-attached verification comments, email support |
+| **Pro** | $49/mo | Everything in Premium, audit-ready report exports, compliance mapping (OWASP, PCI DSS, SOC 2), multi-repo dashboards, priority support |
+| **Enterprise** | $99/mo | Everything in Pro, Enterprise API tier, organization-wide policies, dedicated support |
+
+API keys follow your plan: Free tier during the trial, Pro tier with Premium or Pro, Enterprise tier with Enterprise.
 
 ---
 

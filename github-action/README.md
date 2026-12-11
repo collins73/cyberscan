@@ -72,11 +72,12 @@ jobs:
 
 ## Pricing
 
-| Tier | Price | Scans/Day |
-|---|---|---|
-| Free | $0/mo | 10 |
-| Pro | $19.99/mo | 100 |
-| Enterprise | $99.99/mo | 1,000 |
+| Plan | Price |
+|---|---|
+| Free | $0 for 60 days (free trial) |
+| Premium | $19/mo |
+| Pro | $49/mo |
+| Enterprise | $99/mo |
 
 ## Full API
 
