@@ -54,6 +54,63 @@
           },
           "secure_code_example": {
             "type": "string"
+          },
+          "threat_intelligence": {
+            "type": "object",
+            "description": "Threat intelligence enrichment for this finding",
+            "properties": {
+              "related_cves": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "cve_id": {
+                      "type": "string"
+                    },
+                    "cvss_score": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "exploitability": {
+                "type": "object",
+                "properties": {
+                  "ease_of_exploit": {
+                    "type": "string"
+                  },
+                  "known_exploits": {
+                    "type": "string"
+                  },
+                  "attack_complexity": {
+                    "type": "string"
+                  }
+                }
+              },
+              "attack_patterns": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "threat_landscape": {
+                "type": "object",
+                "properties": {
+                  "active_campaigns": {
+                    "type": "string"
+                  },
+                  "prevalence": {
+                    "type": "string"
+                  },
+                  "mitigation_priority": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
           }
         }
       }

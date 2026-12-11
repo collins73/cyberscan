@@ -14,6 +14,15 @@ export function inFreeTrial(user) {
   return Date.now() < start + TRIAL_DAYS * 24 * 60 * 60 * 1000;
 }
 
+// The user's active paid tier (Premium/Pro/Enterprise), or null.
+export async function activePlan(base44, user) {
+  const subs = await base44.asServiceRole.entities.Subscription.filter({
+    status: "active",
+    $or: [{ user_id: user.id }, { user_email: user.email }],
+  });
+  return subs?.[0]?.tier || null;
+}
+
 // Activates a pending subscription only when the provider confirms its purchase is paid.
 // Idempotent: records that are not pending are returned unchanged.
 export async function activateIfPaid(base44, record) {
