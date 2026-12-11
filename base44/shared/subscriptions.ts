@@ -23,6 +23,12 @@ export async function activePlan(base44, user) {
   return subs?.[0]?.tier || null;
 }
 
+// True when the user may use paid AI features: admin, active trial, or active paid plan.
+export async function canUseAI(base44, user) {
+  if (user.role === "admin" || inFreeTrial(user)) return true;
+  return !!(await activePlan(base44, user));
+}
+
 // Activates a pending subscription only when the provider confirms its purchase is paid.
 // Idempotent: records that are not pending are returned unchanged.
 export async function activateIfPaid(base44, record) {

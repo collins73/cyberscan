@@ -82,42 +82,8 @@ export default function AIRemediationAssistant({ vulnerability, codeSnippet, onC
   const generateRemediation = async () => {
     setIsLoading(true);
     try {
-      const response = await base44.integrations.Core.InvokeLLM({
-        prompt: `You are an elite cybersecurity engineer. A code vulnerability has been detected and you must provide a complete, production-ready patch.
-
-VULNERABILITY:
-- Title: ${vulnerability.title}
-- Severity: ${vulnerability.severity}
-- Description: ${vulnerability.description}
-- Line: ${vulnerability.line_number || 'unknown'}
-${vulnerability.code_example ? `\nVULNERABLE CODE SNIPPET:\n\`\`\`\n${vulnerability.code_example}\n\`\`\`` : ''}
-${codeSnippet ? `\nFULL FILE CONTEXT (first 500 chars):\n\`\`\`\n${codeSnippet}\n\`\`\`` : ''}
-
-Provide:
-1. fixed_snippet: The exact corrected replacement for just the vulnerable code block (keep it minimal — only the lines that need changing)
-2. explanation: Concise technical explanation of what changed and why it fixes the vulnerability
-3. security_implications: What attacks become possible if this is NOT fixed (specific CVE classes, attack vectors, real-world impact)
-4. remediation_steps: Ordered list of steps to apply the fix safely in production
-5. can_automate: true if a script/tool can apply this safely without manual review
-6. automation_reasoning: Why it can/can't be automated
-7. additional_packages: any new dependencies or imports needed (empty array if none)
-8. test_cases: 2-3 test cases to verify the fix works correctly`,
-        response_json_schema: {
-          type: "object",
-          properties: {
-            fixed_snippet: { type: "string" },
-            explanation: { type: "string" },
-            security_implications: { type: "string" },
-            remediation_steps: { type: "array", items: { type: "string" } },
-            can_automate: { type: "boolean" },
-            automation_reasoning: { type: "string" },
-            additional_packages: { type: "array", items: { type: "string" } },
-            test_cases: { type: "array", items: { type: "string" } }
-          },
-          required: ["fixed_snippet", "explanation", "security_implications", "remediation_steps", "can_automate", "automation_reasoning"]
-        }
-      });
-      setRemediation(response);
+      const response = await base44.functions.invoke('remediateVulnerability', { action: 'remediate', vulnerability, codeSnippet });
+      setRemediation(response.data.remediation);
     } catch (error) {
       console.error('Remediation generation failed:', error);
     } finally {
@@ -129,30 +95,13 @@ Provide:
     if (!codeSnippet || !remediation) return;
     setIsGeneratingFull(true);
     try {
-      const response = await base44.integrations.Core.InvokeLLM({
-        prompt: `You are a code patching tool. Apply the security fix below to the full source file.
-
-ORIGINAL FILE:
-\`\`\`
-${codeSnippet}
-\`\`\`
-
-VULNERABILITY TO FIX: ${vulnerability.title}
-FIX TO APPLY:
-\`\`\`
-${remediation.fixed_snippet}
-\`\`\`
-
-Return the complete patched file content with the security fix applied. Only fix the vulnerability — do not change any other code. Return ONLY the file content, no markdown fences, no explanation.`,
-        response_json_schema: {
-          type: "object",
-          properties: {
-            patched_file: { type: "string" }
-          },
-          required: ["patched_file"]
-        }
+      const response = await base44.functions.invoke('remediateVulnerability', {
+        action: 'full_patch',
+        vulnerability,
+        codeSnippet,
+        fixedSnippet: remediation.fixed_snippet
       });
-      setFullPatchedFile(response.patched_file);
+      setFullPatchedFile(response.data.patched_file);
       setActiveTab('full');
     } catch (error) {
       console.error('Full patch generation failed:', error);
