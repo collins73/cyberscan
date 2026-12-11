@@ -124,8 +124,9 @@ export const AuthProvider = ({ children }) => {
   };
 
   const navigateToLogin = () => {
-    // Use the SDK's redirectToLogin method
-    base44.auth.redirectToLogin(window.location.href);
+    // Send to the app's own login page, returning to the current page afterwards
+    const returnTo = window.location.pathname + window.location.search;
+    window.location.href = returnTo.startsWith('/login') ? '/login' : `/login?returnTo=${encodeURIComponent(returnTo)}`;
   };
 
   return (

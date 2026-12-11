@@ -9,6 +9,7 @@ import { Shield, Copy, Check, Terminal, KeyRound, Github, Loader2, ArrowLeft, La
 import { useNavigate } from 'react-router-dom';
 import SDVOSBBadge from '@/components/government/SDVOSBBadge';
 import PricingPlans from '@/components/pricing/PricingPlans';
+import NavAuthButton from '@/components/landing/NavAuthButton';
 
 // Developer Portal v1.0
 
@@ -118,6 +119,7 @@ export default function DeveloperPortal() {
           >
             <ArrowLeft className="w-4 h-4" /> Back to Home
           </button>
+          <NavAuthButton />
           <Button
             onClick={() => navigate('/Scanner')}
             className="bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-bold hover:opacity-90"

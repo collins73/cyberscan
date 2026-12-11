@@ -153,19 +153,19 @@ export default function Landing() {
             <div className="flex items-center gap-2">
               <a
                 href="#pricing"
-                className="flex items-center gap-1.5 text-slate-400 hover:text-cyan-400 text-sm transition-colors"
+                className="hidden md:flex items-center gap-1.5 text-slate-400 hover:text-cyan-400 text-sm transition-colors"
               >
                 Pricing
               </a>
               <button
                 onClick={() => navigate('/OperationsManual')}
-                className="flex items-center gap-1.5 text-slate-400 hover:text-cyan-400 text-sm transition-colors"
+                className="hidden md:flex items-center gap-1.5 text-slate-400 hover:text-cyan-400 text-sm transition-colors"
               >
                 <BookOpen className="w-4 h-4" /> User Manual
               </button>
               <button
                 onClick={() => navigate('/DeveloperPortal')}
-                className="flex items-center gap-1.5 text-slate-400 hover:text-cyan-400 text-sm transition-colors"
+                className="hidden md:flex items-center gap-1.5 text-slate-400 hover:text-cyan-400 text-sm transition-colors"
               >
                 <Code className="w-4 h-4" /> Developer API
               </button>

@@ -21,6 +21,11 @@ import Security from './pages/Security';
 import Methodology from './pages/Methodology';
 import Government from './pages/Government';
 import ThankYou from './pages/ThankYou';
+import Login from '@/pages/Login';
+import Register from '@/pages/Register';
+import ForgotPassword from '@/pages/ForgotPassword';
+import ResetPassword from '@/pages/ResetPassword';
+import Mfa from '@/pages/Mfa';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 
@@ -32,7 +37,7 @@ const LayoutWrapper = ({ children, currentPageName }) => Layout ?
   <Layout currentPageName={currentPageName}>{children}</Layout>
   : <>{children}</>;
 
-const PUBLIC_PATHS = ['/DeveloperPortal', '/SampleReport', '/Security', '/Methodology', '/methodology', '/Government', '/ThankYou'];
+const PUBLIC_PATHS = ['/DeveloperPortal', '/SampleReport', '/Security', '/Methodology', '/methodology', '/Government', '/ThankYou', '/login', '/register', '/forgot-password', '/reset-password', '/mfa'];
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, isAuthenticated, navigateToLogin } = useAuth();
@@ -48,6 +53,11 @@ const AuthenticatedApp = () => {
         <Route path="/methodology" element={<Methodology />} />
         <Route path="/Government" element={<Government />} />
         <Route path="/ThankYou" element={<ThankYou />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/mfa" element={<Mfa />} />
       </Routes>
     );
   }
@@ -102,6 +112,11 @@ const AuthenticatedApp = () => {
       <Route path="/Government" element={<Government />} />
       <Route path="/ThankYou" element={<ThankYou />} />
       <Route path="/Landing" element={<Landing />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
+      <Route path="/mfa" element={<Mfa />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

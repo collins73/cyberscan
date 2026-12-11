@@ -16,6 +16,8 @@ const colorClasses = {
   blue: 'text-blue-400 border-blue-500/40 bg-blue-500/10',
 };
 
+import NavAuthButton from '@/components/landing/NavAuthButton';
+
 export default function AppNav() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -26,19 +28,19 @@ export default function AppNav() {
         {/* Logo */}
         <button
           onClick={() => navigate('/')}
-          className="flex items-center gap-3 hover:opacity-80 transition-opacity"
+          className="flex items-center gap-3 hover:opacity-80 transition-opacity shrink-0"
         >
           <div className="p-2 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg">
             <Shield className="w-5 h-5 text-black" />
           </div>
           <span className="text-xl font-bold text-white">CodeGuard</span>
-          <span className="text-[10px] font-bold tracking-wider text-green-400 border border-green-500/40 bg-green-500/10 rounded px-1.5 py-0.5">
+          <span className="hidden xl:inline text-[10px] font-bold tracking-wider text-green-400 border border-green-500/40 bg-green-500/10 rounded px-1.5 py-0.5">
             Application Security Code as a Service
           </span>
         </button>
 
         {/* Nav Links */}
-        <div className="flex gap-2">
+        <div className="flex gap-2 overflow-x-auto min-w-0 flex-1 justify-end">
           {NAV_ITEMS.map(({ label, path, icon: Icon, color }) => {
             const isActive = location.pathname === path;
             const cls = colorClasses[color];
@@ -58,6 +60,7 @@ export default function AppNav() {
             );
           })}
         </div>
+        <div className="shrink-0 ml-2"><NavAuthButton /></div>
       </div>
     </nav>
   );

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Shield, ArrowLeft, Eye, Database, Clock, Brain, Lock } from 'lucide-react';
+import NavAuthButton from '@/components/landing/NavAuthButton';
 
 const SECTIONS = [
   {
@@ -65,6 +66,7 @@ export default function Security() {
           <div className="flex items-center gap-2">
             <Shield className="w-4 h-4 text-cyan-400" />
             <span className="font-bold text-sm">CodeGuard</span>
+            <NavAuthButton />
           </div>
         </div>
       </nav>

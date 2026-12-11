@@ -6,6 +6,7 @@ import { REPORT_META, FINDINGS, VERIFICATION_DEFINITION } from '../components/re
 import ExecutiveSummary from '../components/report/ExecutiveSummary';
 import FindingCard from '../components/report/FindingCard';
 import ComplianceMatrix from '../components/report/ComplianceMatrix';
+import NavAuthButton from '@/components/landing/NavAuthButton';
 
 export default function SampleReport() {
   const navigate = useNavigate();
@@ -24,6 +25,7 @@ export default function SampleReport() {
           <div className="flex items-center gap-2">
             <Shield className="w-4 h-4 text-cyan-400" />
             <span className="font-bold text-sm">CodeGuard</span>
+            <NavAuthButton />
           </div>
         </div>
       </nav>

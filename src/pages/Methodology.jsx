@@ -5,6 +5,7 @@ import DataSources from '../components/methodology/DataSources';
 import VerificationPipeline from '../components/methodology/VerificationPipeline';
 import ScopeLimits from '../components/methodology/ScopeLimits';
 import Code from '../components/methodology/Code';
+import NavAuthButton from '@/components/landing/NavAuthButton';
 
 const ACTOR_PROFILE_POINTS = [
   'The MITRE ATT&CK techniques publicly attributed to the group',
@@ -33,6 +34,7 @@ export default function Methodology() {
           <div className="flex items-center gap-2">
             <Shield className="w-4 h-4 text-cyan-400" />
             <span className="font-bold text-sm">CodeGuard</span>
+            <NavAuthButton />
           </div>
         </div>
       </nav>

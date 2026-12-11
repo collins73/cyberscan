@@ -7,6 +7,7 @@ import SDVOSBBadge from '@/components/government/SDVOSBBadge';
 import GovCompanyData from '@/components/government/GovCompanyData';
 import GovContactForm from '@/components/government/GovContactForm';
 import CapabilityStatementDownload from '@/components/government/CapabilityStatementDownload';
+import NavAuthButton from '@/components/landing/NavAuthButton';
 
 const COMPLIANCE_POINTS = [
   {
@@ -43,7 +44,10 @@ export default function Government() {
           >
             <ArrowLeft className="w-4 h-4" /> Back to Home
           </button>
-          <SDVOSBBadge />
+          <div className="flex items-center gap-3">
+            <SDVOSBBadge className="hidden sm:inline-flex" />
+            <NavAuthButton />
+          </div>
         </div>
       </nav>
 
