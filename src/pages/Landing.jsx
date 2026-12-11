@@ -145,7 +145,8 @@ export default function Landing() {
               </div>
               <span className="text-xl font-bold">CodeGuard</span>
               <span className="text-[10px] font-bold tracking-wider text-green-400 border border-green-500/40 bg-green-500/10 rounded px-1.5 py-0.5">
-                AsCaaS
+                <span className="hidden sm:inline">Adversary Simulation as a Service</span>
+                <span className="sm:hidden">AsCaaS</span>
               </span>
             </div>
             <div className="flex items-center gap-2">
