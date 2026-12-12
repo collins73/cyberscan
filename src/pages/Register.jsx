@@ -68,7 +68,7 @@ export default function Register() {
   };
 
   const handleGoogle = () => {
-    base44.auth.loginWithProvider("google", safeReturnTo());
+    base44.auth.loginWithProvider("google", new URL(safeReturnTo(), window.location.origin).href);
   };
 
   if (showOtp) {

@@ -33,7 +33,7 @@ export default function Login() {
   };
 
   const handleGoogle = () => {
-    base44.auth.loginWithProvider("google", returnTo);
+    base44.auth.loginWithProvider("google", new URL(returnTo, window.location.origin).href);
   };
 
   return (
