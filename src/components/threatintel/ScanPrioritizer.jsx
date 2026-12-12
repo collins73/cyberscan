@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { base44 } from '@/api/base44Client';
+import { invokeThreatIntel } from '@/lib/threatIntel';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Zap, Loader2, AlertTriangle, Shield, Clock, ChevronDown, ChevronUp, ExternalLink } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -27,13 +28,13 @@ export default function ScanPrioritizer({ scans }) {
     setLoading(true);
     setResult(null);
     try {
-      const res = await base44.functions.invoke('threatIntelligence', {
+      const res = await invokeThreatIntel({
         mode: 'prioritize_scan',
         vulnerabilities: selectedScan.vulnerabilities,
         language: selectedScan.language,
         scan_id: selectedScan.id,
       });
-      setResult(res.data?.prioritization);
+      setResult(res?.data?.prioritization || null);
     } finally {
       setLoading(false);
     }

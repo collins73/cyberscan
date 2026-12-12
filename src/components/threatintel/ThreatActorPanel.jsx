@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { base44 } from '@/api/base44Client';
+import { invokeThreatIntel } from '@/lib/threatIntel';
 import { motion } from 'framer-motion';
 import { Activity, Loader2, AlertTriangle, Target, Clock } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -27,11 +28,12 @@ export default function ThreatActorPanel({ scans }) {
     setLoading(true);
     setActors(null);
     try {
-      const res = await base44.functions.invoke('threatIntelligence', {
+      const res = await invokeThreatIntel({
         mode: 'prioritize_scan',
         vulnerabilities: selectedScan.vulnerabilities,
         language: selectedScan.language,
       });
+      if (!res) return;
       const data = res.data?.prioritization;
       setSummary(data?.top_risk_summary || '');
 
@@ -52,12 +54,12 @@ export default function ThreatActorPanel({ scans }) {
       ) || selectedScan.vulnerabilities[0];
 
       if (topVuln) {
-        const enrichRes = await base44.functions.invoke('threatIntelligence', {
+        const enrichRes = await invokeThreatIntel({
           mode: 'enrich_single',
           vulnerabilities: [topVuln],
           language: selectedScan.language,
         });
-        setCampaigns(enrichRes.data?.intel?.attack_campaigns || []);
+        setCampaigns(enrichRes?.data?.intel?.attack_campaigns || []);
       }
     } finally {
       setLoading(false);

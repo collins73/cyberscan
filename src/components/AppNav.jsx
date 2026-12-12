@@ -18,6 +18,7 @@ const colorClasses = {
 };
 
 import NavAuthButton from '@/components/landing/NavAuthButton';
+import MobileMenu from '@/components/MobileMenu';
 
 export default function AppNav() {
   const navigate = useNavigate();
@@ -29,7 +30,7 @@ export default function AppNav() {
 
   return (
     <nav className="border-b border-cyan-500/20 bg-slate-950/80 backdrop-blur-xl sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
         {/* Logo */}
         <button
           onClick={() => navigate('/')}
@@ -45,7 +46,7 @@ export default function AppNav() {
         </button>
 
         {/* Nav Links */}
-        <div className="flex gap-2 overflow-x-auto min-w-0 flex-1 justify-end">
+        <div className="hidden md:flex gap-2 overflow-x-auto min-w-0 flex-1 justify-end">
           {items.map(({ label, path, icon: Icon, color }) => {
             const isActive = location.pathname === path;
             const cls = colorClasses[color];
@@ -65,7 +66,12 @@ export default function AppNav() {
             );
           })}
         </div>
-        <div className="shrink-0 ml-2"><NavAuthButton /></div>
+        <div className="shrink-0 ml-2 flex items-center gap-2">
+          <NavAuthButton />
+          <MobileMenu items={items.map(({ label, path, icon }) => ({
+            label, icon, active: location.pathname === path, onClick: () => navigate(path),
+          }))} />
+        </div>
       </div>
     </nav>
   );

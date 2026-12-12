@@ -35,12 +35,20 @@ if [ ! -d .git ]; then
   exit 1
 fi
 
-# Configure git with token for auth
-git config --global credential.helper store
-echo "https://collinsd73:${GIT_TOKEN}@github.com" > ~/.git-credentials
+# Auth: the token is read from the environment at call time by an in-memory
+# credential helper. Nothing is ever written to disk.
+export GIT_TOKEN
+git_auth() {
+  git -c credential.helper= \
+      -c 'credential.helper=!f() { echo username=collinsd73; echo "password=$GIT_TOKEN"; }; f' \
+      "$@"
+}
+# Remove any plain-text credentials left by older versions of this script
+rm -f ~/.git-credentials
+git config --global --unset credential.helper 2>/dev/null || true
 
 # Check for changes
-git fetch origin 2>/dev/null || true
+git_auth fetch origin 2>/dev/null || true
 git status --porcelain > /tmp/git_status.txt
 
 if [ -s /tmp/git_status.txt ]; then
@@ -52,7 +60,7 @@ if [ -s /tmp/git_status.txt ]; then
   git commit -m "Auto-sync: $TIMESTAMP" || echo "Nothing new to commit"
   
   # Push to origin
-  git push origin main 2>&1 || git push origin master 2>&1 || echo "Push failed"
+  git_auth push origin main 2>&1 || git_auth push origin master 2>&1 || echo "Push failed"
   
   echo "✓ Changes committed and pushed at $TIMESTAMP"
 else

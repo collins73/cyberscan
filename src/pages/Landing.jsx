@@ -13,6 +13,7 @@ import SegmentsSection from '../components/landing/SegmentsSection';
 import SDVOSBBadge from '../components/government/SDVOSBBadge';
 import PricingPlans from '@/components/pricing/PricingPlans';
 import NavAuthButton from '@/components/landing/NavAuthButton';
+import MobileMenu from '@/components/MobileMenu';
 
 const STEPS = [
   {
@@ -139,15 +140,15 @@ export default function Landing() {
       <div className="relative z-10">
         {/* Nav */}
         <nav className="border-b border-cyan-500/20 bg-slate-950/80 backdrop-blur-xl sticky top-0 z-50">
-          <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-            <div className="flex items-center gap-3">
+          <div className="max-w-6xl mx-auto px-3 sm:px-6 py-4 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <div className="p-2 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg">
                 <Shield className="w-5 h-5 text-black" />
               </div>
               <span className="text-xl font-bold">CodeGuard</span>
               <span className="text-[10px] font-bold tracking-wider text-green-400 border border-green-500/40 bg-green-500/10 rounded px-1.5 py-0.5">
                 <span className="hidden sm:inline">Application Security Code as a Service</span>
-                <span className="sm:hidden">AsCaaS</span>
+                <span className="sm:hidden">ASCaaS</span>
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -172,10 +173,15 @@ export default function Landing() {
               <NavAuthButton />
               <Button
                 onClick={() => navigate('/Scanner')}
-                className="bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-bold hover:opacity-90"
+                className="bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-bold hover:opacity-90 px-3 sm:px-4"
               >
-                Enter Dashboard <ArrowRight className="w-4 h-4 ml-1" />
+                <span className="hidden sm:inline">Enter Dashboard</span><span className="sm:hidden">Dashboard</span> <ArrowRight className="w-4 h-4 ml-1 hidden sm:block" />
               </Button>
+              <MobileMenu items={[
+                { label: 'Pricing', icon: CheckCircle, onClick: () => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' }) },
+                { label: 'User Manual', icon: BookOpen, onClick: () => navigate('/OperationsManual') },
+                { label: 'Developer API', icon: Code, onClick: () => navigate('/DeveloperPortal') },
+              ]} />
             </div>
           </div>
         </nav>

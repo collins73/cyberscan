@@ -9,6 +9,7 @@ import ThreatLandscape from '../components/threatintel/ThreatLandscape';
 import ScanPrioritizer from '../components/threatintel/ScanPrioritizer';
 import CVECorrelator from '../components/threatintel/CVECorrelator';
 import ThreatActorPanel from '../components/threatintel/ThreatActorPanel';
+import UpgradeNotice from '../components/threatintel/UpgradeNotice';
 
 export default function ThreatIntel() {
   const navigate = useNavigate();
@@ -92,6 +93,7 @@ export default function ThreatIntel() {
 
         {/* Content */}
         <div className="max-w-7xl mx-auto px-6 py-10">
+          <UpgradeNotice />
           {activeTab === 'prioritizer' && <ScanPrioritizer scans={scans} />}
           {activeTab === 'cve' && <CVECorrelator scans={scans} />}
           {activeTab === 'actors' && <ThreatActorPanel scans={scans} />}

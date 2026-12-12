@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { base44 } from '@/api/base44Client';
+import { invokeThreatIntel } from '@/lib/threatIntel';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AlertTriangle, Loader2, ExternalLink, Shield, ChevronDown, ChevronUp, Search } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -22,12 +23,12 @@ export default function CVECorrelator({ scans }) {
     setLoading(true);
     setIntel(null);
     try {
-      const res = await base44.functions.invoke('threatIntelligence', {
+      const res = await invokeThreatIntel({
         mode: 'enrich_single',
         vulnerabilities: [selectedVuln],
         language: selectedScan.language,
       });
-      setIntel(res.data?.intel);
+      setIntel(res?.data?.intel || null);
     } finally {
       setLoading(false);
     }

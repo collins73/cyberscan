@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { base44 } from '@/api/base44Client';
+import { invokeThreatIntel } from '@/lib/threatIntel';
 import { motion } from 'framer-motion';
 import { Globe, Loader2, Zap, Shield, AlertTriangle, TrendingUp } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -35,11 +36,11 @@ export default function ThreatLandscape({ scans }) {
     setLoading(true);
     setLandscape(null);
     try {
-      const res = await base44.functions.invoke('threatIntelligence', {
+      const res = await invokeThreatIntel({
         mode: 'threat_landscape',
         language: lang,
       });
-      setLandscape(res.data?.landscape);
+      setLandscape(res?.data?.landscape || null);
     } finally {
       setLoading(false);
     }

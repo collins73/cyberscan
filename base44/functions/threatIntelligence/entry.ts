@@ -1,10 +1,14 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { canUseAI, TRIAL_DAYS } from '../../shared/subscriptions.ts';
 
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me();
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    if (!(await canUseAI(base44, user))) {
+      return Response.json({ error: `Your ${TRIAL_DAYS}-day free trial has ended. Upgrade to keep using AI features.` }, { status: 403 });
+    }
 
     const body = await req.json();
     const { mode, vulnerabilities, language, scan_id } = body;
