@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Shield, BarChart3, Activity, Globe, BookOpen, Home } from 'lucide-react';
+import { Shield, BarChart3, Activity, Globe, BookOpen, Home, MessageSquare } from 'lucide-react';
+import { useAuth } from '@/lib/AuthContext';
 
 const NAV_ITEMS = [
   { label: 'Home', path: '/', icon: Home, color: 'cyan' },
@@ -21,6 +22,10 @@ import NavAuthButton from '@/components/landing/NavAuthButton';
 export default function AppNav() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { user } = useAuth();
+  const items = user?.role === 'admin'
+    ? [...NAV_ITEMS, { label: 'Feedback', path: '/Feedback', icon: MessageSquare, color: 'blue' }]
+    : NAV_ITEMS;
 
   return (
     <nav className="border-b border-cyan-500/20 bg-slate-950/80 backdrop-blur-xl sticky top-0 z-50">
@@ -41,7 +46,7 @@ export default function AppNav() {
 
         {/* Nav Links */}
         <div className="flex gap-2 overflow-x-auto min-w-0 flex-1 justify-end">
-          {NAV_ITEMS.map(({ label, path, icon: Icon, color }) => {
+          {items.map(({ label, path, icon: Icon, color }) => {
             const isActive = location.pathname === path;
             const cls = colorClasses[color];
             return (

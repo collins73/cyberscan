@@ -10,6 +10,7 @@ import CodeInput from '../components/scanner/CodeInput';
 import RepoScanner from '../components/scanner/RepoScanner';
 import ScanResults from '../components/scanner/ScanResults';
 import ScanHistory from '../components/scanner/ScanHistory';
+import { notifyScanComplete } from '@/lib/feedbackPrompt';
 
 export default function Scanner() {
   const [isScanning, setIsScanning] = useState(false);
@@ -46,6 +47,7 @@ export default function Scanner() {
       queryClient.invalidateQueries({ queryKey: ['securityAlerts'] });
       setCurrentScan(res.data.scan);
       setView('results');
+      notifyScanComplete();
     } catch (error) {
       console.error('Scan failed:', error);
       const msg = error.response?.data?.error || error.message || 'Unknown error';
@@ -121,6 +123,7 @@ export default function Scanner() {
                       onScanComplete={(scanData, meta) => {
                         setCurrentScan({ ...scanData, _repoMeta: meta });
                         setView('results');
+                        notifyScanComplete();
                       }}
                     />
                   )}

@@ -1,0 +1,58 @@
+{
+  "name": "Feedback",
+  "type": "object",
+  "properties": {
+    "sentiment": {
+      "type": "string",
+      "enum": [
+        "good",
+        "bad",
+        "indifferent"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "gray"
+      ],
+      "description": "How CodeGuard is working for the user"
+    },
+    "comment": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "Optional comment"
+    },
+    "page_path": {
+      "type": "string",
+      "description": "Pathname where feedback was submitted"
+    },
+    "name": {
+      "type": "string",
+      "description": "Optional name"
+    },
+    "email": {
+      "type": "string",
+      "description": "Optional email"
+    }
+  },
+  "required": [
+    "sentiment"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -21,6 +21,8 @@ import Security from './pages/Security';
 import Methodology from './pages/Methodology';
 import Government from './pages/Government';
 import ThankYou from './pages/ThankYou';
+import FeedbackAdmin from './pages/FeedbackAdmin';
+import FeedbackWidget from '@/components/feedback/FeedbackWidget';
 import Login from '@/pages/Login';
 import Register from '@/pages/Register';
 import ForgotPassword from '@/pages/ForgotPassword';
@@ -103,6 +105,7 @@ const AuthenticatedApp = () => {
       <Route path="/AlertsDashboard" element={<LayoutWrapper currentPageName="AlertsDashboard"><AlertsDashboard /></LayoutWrapper>} />
       <Route path="/PolicyEngine" element={<LayoutWrapper currentPageName="PolicyEngine"><PolicyEngine /></LayoutWrapper>} />
       <Route path="/PRIntegration" element={<LayoutWrapper currentPageName="PRIntegration"><PRIntegration /></LayoutWrapper>} />
+      <Route path="/Feedback" element={<LayoutWrapper currentPageName="Feedback"><FeedbackAdmin /></LayoutWrapper>} />
       <Route path="/OperationsManual" element={<OperationsManual />} />
       <Route path="/DeveloperPortal" element={<DeveloperPortal />} />
       <Route path="/SampleReport" element={<SampleReport />} />
@@ -131,6 +134,7 @@ function App() {
         <Router>
           <NavigationTracker />
           <AuthenticatedApp />
+          <FeedbackWidget />
         </Router>
         <Toaster />
         <VisualEditAgent />

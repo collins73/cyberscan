@@ -155,4 +155,9 @@ button:focus-visible {
   body {
     @apply bg-background text-foreground;
   }
+  /* Keep page content clear of the fixed Feedback button */
+  #root {
+    padding-bottom: 4.5rem;
+    background-color: #020617;
+  }
 }
