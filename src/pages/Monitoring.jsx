@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Shield, Activity, AlertTriangle, Plus, RefreshCw, Bell, Home } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import PageJumpMenu from '@/components/PageJumpMenu';
 import { Badge } from '@/components/ui/badge';
 import DeploymentList from '../components/monitoring/DeploymentList';
 import AlertsPanel from '../components/monitoring/AlertsPanel';
@@ -182,6 +183,7 @@ export default function Monitoring() {
                   <Plus className="w-4 h-4 mr-2" />
                   Add Deployment
                 </Button>
+                <PageJumpMenu />
                 <Button
                   variant="outline"
                   onClick={() => navigate('/')}

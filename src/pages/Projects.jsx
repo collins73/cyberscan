@@ -4,6 +4,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FolderOpen, Plus, Shield, AlertTriangle, TrendingDown, TrendingUp, ArrowLeft, Trash2, ExternalLink, ChevronDown, ChevronUp, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import PageJumpMenu from '@/components/PageJumpMenu';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -93,6 +94,7 @@ export default function Projects() {
                 </div>
               </div>
               <div className="flex gap-2 flex-wrap">
+                <PageJumpMenu />
                 <Button variant="outline" onClick={() => navigate('/')} className="border-slate-700 text-slate-300 hover:bg-slate-800">
                   <Home className="w-4 h-4 mr-2" /> Home
                 </Button>

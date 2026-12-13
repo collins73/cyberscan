@@ -4,6 +4,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Shield, AlertTriangle, Crosshair, CheckCircle, Clock, Filter, Download, RefreshCw, Zap, Target, Bug, Lock, BarChart3, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import PageJumpMenu from '@/components/PageJumpMenu';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -97,6 +98,7 @@ export default function RedTeam() {
                 </div>
               </div>
               <div className="flex gap-2 flex-wrap">
+                <PageJumpMenu />
                 <Button variant="outline" onClick={() => navigate('/')} className="border-slate-700 text-slate-300 hover:bg-slate-800">
                   <Home className="w-4 h-4 mr-2" /> Home
                 </Button>

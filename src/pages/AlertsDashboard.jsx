@@ -152,6 +152,7 @@ export default function AlertsDashboard() {
                 <Button variant="outline" onClick={() => refetch()} className="border-slate-700 text-slate-400 hover:bg-slate-800 h-9">
                   <RefreshCw className="w-4 h-4" />
                 </Button>
+                <PageJumpMenu />
                 <Button variant="outline" onClick={() => navigate('/')} className="border-slate-700 text-slate-300 hover:bg-slate-800">
                   <Home className="w-4 h-4 mr-2" /> Home
                 </Button>

@@ -1,0 +1,44 @@
+{
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "scheduled_repository_scans",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "run_due_scans": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "runScheduledScans",
+            "args": {}
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Run due scheduled scans"
+          }
+        }
+      }
+    ]
+  },
+  "name": "Scheduled Repository Scans",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "0 * * * *",
+      "one_time_date": null,
+      "timezone": "UTC",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "description": "Every hour, runs the users' scheduled repository scans that are due and records their results"
+}

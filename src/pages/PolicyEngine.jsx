@@ -4,6 +4,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Shield, Plus, Play, FileText, AlertTriangle, CheckCircle, Settings, BarChart3, Crosshair, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import PageJumpMenu from '@/components/PageJumpMenu';
 import { Badge } from '@/components/ui/badge';
 import { useNavigate } from 'react-router-dom';
 import PolicyList from '../components/policy/PolicyList';
@@ -100,6 +101,7 @@ export default function PolicyEngine() {
                     </Badge>
                   )}
                 </div>
+                <PageJumpMenu />
                 <Button variant="outline" onClick={() => navigate('/')} className="border-slate-700 text-slate-300 hover:bg-slate-800">
                   <Home className="w-4 h-4 mr-2" /> Home
                 </Button>

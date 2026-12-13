@@ -1,6 +1,8 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Shield, ShieldCheck, Code, BarChart3, Activity, Globe, BookOpen, Home, MessageSquare } from 'lucide-react';
+import { Shield, ShieldCheck, Code, BarChart3, Activity, Globe, BookOpen, Home, MessageSquare, MoreHorizontal } from 'lucide-react';
+import NavDropdown from '@/components/NavDropdown';
+import { MORE_ITEMS } from '@/components/navLinks';
 import { useAuth } from '@/lib/AuthContext';
 
 const NAV_ITEMS = [
@@ -29,6 +31,9 @@ export default function AppNav() {
   const items = user?.role === 'admin'
     ? [...NAV_ITEMS, { label: 'Feedback', path: '/Feedback', icon: MessageSquare, color: 'blue' }]
     : NAV_ITEMS;
+  // "More" sits right after Monitoring on desktop; phones list everything in the menu.
+  const moreIndex = items.findIndex((i) => i.path === '/Monitoring') + 1;
+  const mobileItems = [...items.slice(0, moreIndex), ...MORE_ITEMS, ...items.slice(moreIndex)];
 
   return (
     <nav className="border-b border-cyan-500/20 bg-slate-950/80 backdrop-blur-xl sticky top-0 z-50">
@@ -49,10 +54,12 @@ export default function AppNav() {
 
         {/* Nav Links */}
         <div className="hidden md:flex gap-2 overflow-x-auto min-w-0 flex-1 justify-end">
-          {items.map(({ label, path, icon: Icon, color }) => {
+          {items.map(({ label, path, icon: Icon, color }, idx) => {
             const isActive = location.pathname === path;
             const cls = colorClasses[color];
             return (
+              <React.Fragment key={path}>
+              {idx === moreIndex && <NavDropdown label="More" icon={MoreHorizontal} items={MORE_ITEMS} />}
               <button
                 key={path}
                 onClick={() => navigate(path)}
@@ -65,12 +72,13 @@ export default function AppNav() {
                 <Icon className="w-4 h-4" />
                 {label}
               </button>
+              </React.Fragment>
             );
           })}
         </div>
         <div className="shrink-0 ml-2 flex items-center gap-2">
           <NavAuthButton />
-          <MobileMenu items={items.map(({ label, path, icon }) => ({
+          <MobileMenu items={mobileItems.map(({ label, path, icon }) => ({
             label, icon, active: location.pathname === path, onClick: () => navigate(path),
           }))} />
         </div>

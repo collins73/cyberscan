@@ -20,7 +20,7 @@ export default function RepoScanner({ onScanComplete, onScanStart }) {
   const [branch, setBranch] = useState('');
   const [selectedProjectId, setSelectedProjectId] = useState('');
   const [selectedModel, setSelectedModel] = useState('automatic');
-  const [maxFiles, setMaxFiles] = useState(15);
+  const [maxFiles, setMaxFiles] = useState(30);
   const [isScanning, setIsScanning] = useState(false);
   const [progress, setProgress] = useState('');
 
@@ -102,7 +102,7 @@ export default function RepoScanner({ onScanComplete, onScanStart }) {
         <div className="flex items-start gap-2 bg-blue-500/10 border border-blue-500/20 rounded-lg p-3 mb-6 text-xs text-blue-300">
           <Info className="w-4 h-4 flex-shrink-0 mt-0.5" />
           <span>
-            Fetches and analyzes up to <strong>{maxFiles} files</strong> from your repository using the GitHub API.
+            Fetches and analyzes up to <strong>80 files</strong> from your repository using the GitHub API (30 recommended; currently set to {maxFiles}).
             Connect your GitHub account above to scan private repos with your own token.
           </span>
         </div>

@@ -4,6 +4,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { GitPullRequest, Plus, Trash2, Play, Shield, CheckCircle, XCircle, Loader2, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import PageJumpMenu from '@/components/PageJumpMenu';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { useNavigate } from 'react-router-dom';
@@ -74,13 +75,16 @@ export default function PRIntegration() {
               </div>
               <div>
                 <h1 className="text-3xl font-bold text-white tracking-tight">PR Security Scanner</h1>
-                <p className="text-violet-400 text-sm font-medium">Auto-scan pull requests & post vulnerability comments</p>
+                <p className="text-violet-400 text-sm font-medium">Scan pull requests on demand & post vulnerability comments</p>
               </div>
             </div>
-            <Button variant="outline" onClick={() => navigate('/Scanner')}
-              className="border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/10">
-              <ArrowLeft className="w-4 h-4 mr-2" /> Scanner
-            </Button>
+            <div className="flex gap-2 flex-wrap justify-end">
+              <PageJumpMenu />
+              <Button variant="outline" onClick={() => navigate('/Scanner')}
+                className="border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/10">
+                <ArrowLeft className="w-4 h-4 mr-2" /> Scanner
+              </Button>
+            </div>
           </div>
         </motion.div>
 
@@ -94,7 +98,7 @@ export default function PRIntegration() {
             </h2>
             <ol className="text-slate-300 text-sm space-y-1 list-decimal list-inside">
               <li>Add GitHub repositories below (in <code className="text-violet-300">owner/repo</code> format)</li>
-              <li>Every 5 minutes, open PRs are polled for new/unscanned entries</li>
+              <li>Click "Run Now" to check the open PRs of your active repositories (PRs already scanned are skipped)</li>
               <li>Changed code files in each PR are scanned by the AI security engine</li>
               <li>A vulnerability summary comment is posted directly on the PR</li>
               <li>Scan results are saved to CodeGuard analytics</li>

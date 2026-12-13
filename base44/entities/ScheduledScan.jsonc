@@ -19,6 +19,17 @@
       ],
       "default": "repository"
     },
+    "branch": {
+      "type": "string",
+      "description": "Branch to scan; empty uses the repository's default branch"
+    },
+    "project_id": {
+      "type": "string",
+      "description": "Optional project the scans are assigned to"
+    },
+    "project_name": {
+      "type": "string"
+    },
     "frequency": {
       "type": "string",
       "enum": [
@@ -60,6 +71,23 @@
     "next_run": {
       "type": "string",
       "format": "date-time"
+    },
+    "last_status": {
+      "type": "string",
+      "enum": [
+        "running",
+        "completed",
+        "failed"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "red"
+      ]
+    },
+    "last_message": {
+      "type": "string",
+      "description": "Result or error message from the last run"
     },
     "last_scan_id": {
       "type": "string"

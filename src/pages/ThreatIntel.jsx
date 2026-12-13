@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { Shield, Activity, Zap, Globe, AlertTriangle, ChevronRight, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import PageJumpMenu from '@/components/PageJumpMenu';
 import { useNavigate } from 'react-router-dom';
 import ThreatLandscape from '../components/threatintel/ThreatLandscape';
 import ScanPrioritizer from '../components/threatintel/ScanPrioritizer';
@@ -52,7 +53,8 @@ export default function ThreatIntel() {
                   <p className="text-orange-400 text-sm font-medium">CVE Correlation · Exploit DB · Threat Actor Tracking</p>
                 </div>
               </div>
-              <div className="flex gap-3">
+              <div className="flex gap-3 flex-wrap">
+                <PageJumpMenu />
                 <Button variant="outline" onClick={() => navigate('/')}
                   className="border-slate-700 text-slate-300 hover:bg-slate-800">
                   <Home className="w-4 h-4 mr-2" /> Home

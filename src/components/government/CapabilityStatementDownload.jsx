@@ -80,7 +80,11 @@ export default function CapabilityStatementDownload() {
 
       heading('Company Data');
       paragraph(
-        `UEI: ${cp.uei || 'Pending'}    CAGE: ${cp.cage_code || 'Pending'}    NAICS: ${(cp.naics_codes || []).join(', ') || 'Pending'}`
+        [
+          cp.uei && !/pending/i.test(cp.uei) && `UEI: ${cp.uei}`,
+          cp.cage_code && !/pending/i.test(cp.cage_code) && `CAGE: ${cp.cage_code}`,
+          `NAICS: ${(cp.naics_codes || []).join(', ') || 'Pending'}`,
+        ].filter(Boolean).join('    ')
       );
 
       heading('Contact');
