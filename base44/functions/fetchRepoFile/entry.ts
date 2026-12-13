@@ -26,7 +26,7 @@ Deno.serve(async (req) => {
       headers: {
         Authorization: `Bearer ${token}`,
         Accept: 'application/vnd.github+json',
-        'User-Agent': 'CodeGuard-App'
+        'User-Agent': 'SentientGuardian-App'
       }
     });
 

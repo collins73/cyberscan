@@ -71,7 +71,7 @@ Deno.serve(async (req) => {
     let files = [];
     try {
       const treeResp = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/${targetBranch}?recursive=1`, {
-        headers: { 'Accept': 'application/vnd.github+json', 'User-Agent': 'CodeGuard-Scanner' }
+        headers: { 'Accept': 'application/vnd.github+json', 'User-Agent': 'SentientGuardian-Scanner' }
       });
       if (!treeResp.ok) throw new Error(`GitHub API returned ${treeResp.status}`);
       const treeData = await treeResp.json();
@@ -92,7 +92,7 @@ Deno.serve(async (req) => {
     for (const file of files) {
       try {
         const contentResp = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${file.path}?ref=${targetBranch}`, {
-          headers: { 'Accept': 'application/vnd.github.v3.raw', 'User-Agent': 'CodeGuard-Scanner' }
+          headers: { 'Accept': 'application/vnd.github.v3.raw', 'User-Agent': 'SentientGuardian-Scanner' }
         });
         if (!contentResp.ok) continue;
         const content = await contentResp.text();

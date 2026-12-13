@@ -7,7 +7,7 @@ export const REPORT_META = {
 };
 
 export const VERIFICATION_DEFINITION =
-  'CodeGuard tests whether the remediated code path remains susceptible to the specific TTPs associated with the mapped CVE. Verification reflects resistance to the tested attack chains at the time of testing — it is not a certification of overall security.';
+  'SentientGuardian tests whether the remediated code path remains susceptible to the specific TTPs associated with the mapped CVE. Verification reflects resistance to the tested attack chains at the time of testing — it is not a certification of overall security.';
 
 export const FINDINGS = [
   {

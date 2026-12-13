@@ -160,7 +160,7 @@ Focus ONLY on the added lines (starting with +). Identify security vulnerabiliti
 
         // Build comment markdown
         let comment = `<!-- codeguard-bot -->
-        ## 🛡️ CodeGuard Security Analysis
+        ## 🛡️ SentientGuardian Security Analysis
 
 ${scoreEmoji} **Security Score: ${avgScore}/100** — ${statusText}
 
@@ -191,11 +191,11 @@ ${scoreEmoji} **Security Score: ${avgScore}/100** — ${statusText}
           }
 
           if (allVulnerabilities.length > 10) {
-            comment += `\n> ⚠️ ${allVulnerabilities.length - 10} additional findings not shown. View full report in [CodeGuard Analytics](/Analytics).\n`;
+            comment += `\n> ⚠️ ${allVulnerabilities.length - 10} additional findings not shown. View full report in [SentientGuardian Analytics](/Analytics).\n`;
           }
           }
 
-          comment += `\n---\n*Powered by [CodeGuard](/) AI Security Scanner • [View Full Analytics](/Analytics)*`;
+          comment += `\n---\n*Powered by [SentientGuardian](/) AI Security Scanner • [View Full Analytics](/Analytics)*`;
 
         // Post comment on PR
         await githubFetch(`/repos/${owner}/${repo}/issues/${prNumber}/comments`, accessToken, {

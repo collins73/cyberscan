@@ -137,7 +137,7 @@ export default function Landing() {
               <div className="p-2 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg">
                 <Shield className="w-5 h-5 text-black" />
               </div>
-              <span className="text-xl font-bold">CodeGuard</span>
+              <span className="text-xl font-bold">SentientGuardian</span>
               <span className="text-[10px] font-bold tracking-wider text-green-400 border border-green-500/40 bg-green-500/10 rounded px-1.5 py-0.5">
                 <span className="hidden sm:inline">AI Security Guardrails</span>
                 <span className="sm:hidden">AI Guardrails</span>
@@ -191,7 +191,7 @@ export default function Landing() {
               </span>
             </h1>
             <p className="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto mb-10">
-              CodeGuard sits between your AI and the world. It detects prompt injection, jailbreaks, hidden instructions and tampered input, then allows, flags, or blocks them based on the guardrails you define. The same platform verifies AI-written code against realistic attack chains and keeps audit-ready evidence of every decision.
+              SentientGuardian sits between your AI and the world. It detects prompt injection, jailbreaks, hidden instructions and tampered input, then allows, flags, or blocks them based on the guardrails you define. The same platform verifies AI-written code against realistic attack chains and keeps audit-ready evidence of every decision.
             </p>
             <div className="flex gap-4 justify-center flex-wrap">
               <Button
@@ -296,7 +296,7 @@ export default function Landing() {
                 <div className="w-3 h-3 rounded-full bg-red-500" />
                 <div className="w-3 h-3 rounded-full bg-yellow-500" />
                 <div className="w-3 h-3 rounded-full bg-green-500" />
-                <span className="text-slate-500 text-xs ml-2">CodeGuard Preview</span>
+                <span className="text-slate-500 text-xs ml-2">SentientGuardian Preview</span>
               </div>
               <AnimatePresence mode="wait">
                 <motion.div
@@ -386,7 +386,7 @@ export default function Landing() {
               size="lg"
               className="bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-bold text-lg px-10 hover:opacity-90"
             >
-              <Shield className="w-5 h-5 mr-2" /> Launch CodeGuard
+              <Shield className="w-5 h-5 mr-2" /> Launch SentientGuardian
             </Button>
             <div className="flex justify-center gap-6 mt-8 text-sm text-slate-500">
               {['No credit card required', 'Default guardrails included', 'Code scanning built in'].map(item => (
@@ -402,7 +402,7 @@ export default function Landing() {
         <footer className="border-t border-slate-800 py-8 text-center text-slate-600 text-sm">
           <div className="flex items-center justify-center gap-2 mb-2">
             <Shield className="w-4 h-4 text-cyan-500" />
-            <span className="text-slate-400 font-semibold">CodeGuard</span>
+            <span className="text-slate-400 font-semibold">SentientGuardian</span>
           </div>
           <p>AI Security Through Guardrails</p>
           <div className="mt-3">

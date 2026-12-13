@@ -14,7 +14,7 @@
         "red",
         "gray"
       ],
-      "description": "How CodeGuard is working for the user"
+      "description": "How SentientGuardian is working for the user"
     },
     "comment": {
       "type": "string",

@@ -1,8 +1,8 @@
-# CodeGuard
+# SentientGuardian
 
 **AI-Powered Security Analysis Platform**
 
-CodeGuard is an advanced security analysis tool that leverages artificial intelligence to scan code for vulnerabilities, simulate exploits, and provide automated remediation through GitHub pull requests.
+SentientGuardian is an advanced security analysis tool that leverages artificial intelligence to scan code for vulnerabilities, simulate exploits, and provide automated remediation through GitHub pull requests.
 
 ## Features
 
@@ -78,7 +78,7 @@ CodeGuard is an advanced security analysis tool that leverages artificial intell
 #### PR Security Scanning
 1. Go to **PR Integration**
 2. Add your GitHub repositories (format: `owner/repo`)
-3. CodeGuard will automatically scan new pull requests
+3. SentientGuardian will automatically scan new pull requests
 4. Security findings are posted as PR comments
 
 #### Red Team Testing
@@ -156,7 +156,7 @@ For issues, feature requests, or contributions, please open an issue on GitHub.
 
 ## License
 
-Proprietary - CodeGuard © 2026
+Proprietary - SentientGuardian © 2026
 
 ---
 

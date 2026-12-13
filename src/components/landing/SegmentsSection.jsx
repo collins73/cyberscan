@@ -9,7 +9,7 @@ const SEGMENTS = [
     tag: 'Fintech & Payments',
     color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
     headline: 'Turn remediation into audit evidence',
-    copy: 'PCI DSS and SOC 2 auditors want proof a fix works — not another scan log. CodeGuard produces adversary-verified remediation reports, showing each fix defeats real FIN7 attack chains.',
+    copy: 'PCI DSS and SOC 2 auditors want proof a fix works — not another scan log. SentientGuardian produces adversary-verified remediation reports, showing each fix defeats real FIN7 attack chains.',
     cta: 'See a sample audit report',
     path: '/SampleReport',
   },
@@ -18,7 +18,7 @@ const SEGMENTS = [
     tag: 'AI-First Startups',
     color: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30',
     headline: 'Stop letting security reviews stall your deals',
-    copy: 'Enterprise buyers freeze deals when your AI-generated codebase hits their vendor security review. Attach CodeGuard verification reports to security questionnaires and close enterprise deals faster.',
+    copy: 'Enterprise buyers freeze deals when your AI-generated codebase hits their vendor security review. Attach SentientGuardian verification reports to security questionnaires and close enterprise deals faster.',
     cta: 'Verify your codebase',
     path: '/Scanner',
   },
@@ -39,7 +39,7 @@ export default function SegmentsSection() {
     <section className="max-w-6xl mx-auto px-6 py-20">
       <div className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-bold mb-3">Built for Teams That Have to Prove It</h2>
-        <p className="text-slate-400 max-w-2xl mx-auto">Whoever's asking for evidence — auditors, enterprise buyers, or your own clients — CodeGuard produces the artifact.</p>
+        <p className="text-slate-400 max-w-2xl mx-auto">Whoever's asking for evidence — auditors, enterprise buyers, or your own clients — SentientGuardian produces the artifact.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

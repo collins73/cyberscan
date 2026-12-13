@@ -24,7 +24,7 @@ export function parseRepo(repoUrl) {
 
 // token may be null for anonymous access to public repositories.
 export function githubHeaders(token) {
-  const headers = { 'Accept': 'application/vnd.github.v3+json', 'User-Agent': 'CodeGuard' };
+  const headers = { 'Accept': 'application/vnd.github.v3+json', 'User-Agent': 'SentientGuardian' };
   if (token) headers['Authorization'] = `token ${token}`;
   return headers;
 }

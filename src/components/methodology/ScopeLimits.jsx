@@ -2,9 +2,9 @@ import React from 'react';
 import { AlertTriangle } from 'lucide-react';
 
 const LIMITS = [
-  { label: 'Verification is static-analysis-based.', desc: 'CodeGuard does not currently execute live exploits against your running application. "Verified" means the remediated code no longer exhibits the analyzable weakness conditions enabling the mapped techniques — it is not a penetration test, and it does not replace one.' },
+  { label: 'Verification is static-analysis-based.', desc: 'SentientGuardian does not currently execute live exploits against your running application. "Verified" means the remediated code no longer exhibits the analyzable weakness conditions enabling the mapped techniques — it is not a penetration test, and it does not replace one.' },
   { label: 'Verification is scoped to the mapped techniques.', desc: "It does not assert your application is free of vulnerabilities, immune to the named threat actor, or secure in any absolute sense. No tool can honestly claim that, and we won't." },
-  { label: 'Coverage is bounded by detection.', desc: 'CodeGuard can only verify fixes for weakness classes it can detect. Runtime misconfigurations, business logic abuse, and environment-level issues are outside static analysis scope.' },
+  { label: 'Coverage is bounded by detection.', desc: 'SentientGuardian can only verify fixes for weakness classes it can detect. Runtime misconfigurations, business logic abuse, and environment-level issues are outside static analysis scope.' },
   { label: 'Threat actor mappings are documentation, not attribution.', desc: 'They describe documented adversary capability relevant to your finding — not activity against your organization.' },
 ];
 

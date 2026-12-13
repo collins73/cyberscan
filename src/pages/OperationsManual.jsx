@@ -45,7 +45,7 @@ export default function OperationsManual() {
             </div>
             <div>
               <h1 className="text-2xl font-bold text-white">Operations Manual</h1>
-              <p className="text-slate-400 text-sm">CodeGuard End-User Guide · v{MANUAL_VERSION}</p>
+              <p className="text-slate-400 text-sm">SentientGuardian End-User Guide · v{MANUAL_VERSION}</p>
             </div>
           </div>
           <div className="flex gap-2">
@@ -96,7 +96,7 @@ export default function OperationsManual() {
 
         {/* Footer */}
         <div className="mt-10 text-center text-slate-600 text-sm pb-10">
-          <p>CodeGuard Operations Manual · Version {MANUAL_VERSION}</p>
+          <p>SentientGuardian Operations Manual · Version {MANUAL_VERSION}</p>
           <p className="mt-1">© {new Date().getFullYear()} Demayne Collins. All rights reserved.</p>
         </div>
       </div>
