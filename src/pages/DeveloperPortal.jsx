@@ -88,7 +88,7 @@ jobs:
       - name: Run DDC-AI-Cybersecurity Scan
         run: |
           curl -X POST ${APP_ORIGIN}/functions/scanRepositoryApi \\
-            -H "Authorization: Bearer \${{ secrets.CODEGUARD_API_KEY }}" \\
+            -H "Authorization: Bearer \${{ secrets.DDC_AI_CYBERSECURITY_API_KEY }}" \\
             -H "Content-Type: application/json" \\
             -d '{"repo": "\${{ github.repository }}"}'`;
 
