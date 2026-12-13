@@ -1,11 +1,13 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Shield, BarChart3, Activity, Globe, BookOpen, Home, MessageSquare } from 'lucide-react';
+import { Shield, ShieldCheck, Code, BarChart3, Activity, Globe, BookOpen, Home, MessageSquare } from 'lucide-react';
 import { useAuth } from '@/lib/AuthContext';
 
 const NAV_ITEMS = [
   { label: 'Home', path: '/', icon: Home, color: 'cyan' },
-  { label: 'Analytics', path: '/Analytics', icon: BarChart3, color: 'cyan' },
+  { label: 'Dashboard', path: '/Analytics', icon: BarChart3, color: 'cyan' },
+  { label: 'AI Guard', path: '/AIGuard', icon: ShieldCheck, color: 'cyan' },
+  { label: 'Code Scan', path: '/Scanner', icon: Code, color: 'cyan' },
   { label: 'Threat Intel', path: '/ThreatIntel', icon: Globe, color: 'orange' },
   { label: 'Monitoring', path: '/Monitoring', icon: Activity, color: 'cyan' },
   { label: 'Manual', path: '/OperationsManual', icon: BookOpen, color: 'blue' },
@@ -41,7 +43,7 @@ export default function AppNav() {
           </div>
           <span className="text-xl font-bold text-white">CodeGuard</span>
           <span className="hidden xl:inline text-[10px] font-bold tracking-wider text-green-400 border border-green-500/40 bg-green-500/10 rounded px-1.5 py-0.5">
-            Application Security Code as a Service
+            AI Security Guardrails
           </span>
         </button>
 

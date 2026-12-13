@@ -1,0 +1,102 @@
+{
+  "name": "AIFinding",
+  "type": "object",
+  "properties": {
+    "check_id": {
+      "type": "string",
+      "description": "Reference to the AICheck"
+    },
+    "category": {
+      "type": "string",
+      "description": "Threat category key"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red",
+        "red"
+      ]
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "allow",
+        "flag",
+        "block"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ]
+    },
+    "location": {
+      "type": "string",
+      "enum": [
+        "input",
+        "output"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "guardrail_name": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "check_id",
+    "category"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

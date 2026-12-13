@@ -1,0 +1,123 @@
+{
+  "name": "Guardrail",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Guardrail name"
+    },
+    "category": {
+      "type": "string",
+      "description": "Threat category key, e.g. prompt_injection, input_integrity, sensitive_data_leakage, unsafe_output, system_prompt_extraction"
+    },
+    "applies_to": {
+      "type": "string",
+      "enum": [
+        "input",
+        "output",
+        "both"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "gray"
+      ],
+      "default": "both",
+      "description": "Whether the guardrail checks AI inputs, model outputs, or both"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red",
+        "red"
+      ],
+      "default": "high"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "allow",
+        "flag",
+        "block"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ],
+      "default": "flag",
+      "description": "What happens when the guardrail triggers"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "description": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "category",
+    "severity",
+    "action"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

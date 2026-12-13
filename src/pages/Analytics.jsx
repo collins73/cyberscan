@@ -20,6 +20,7 @@ import ComprehensiveReport from '../components/dashboard/ComprehensiveReport';
 import OptimizationRecommendations from '../components/system/OptimizationRecommendations';
 import VulnerabilityHeatmap from '../components/analytics/VulnerabilityHeatmap';
 import MonthlyReport from '@/components/report/monthly/MonthlyReport';
+import AIThreatOverview from '@/components/aiguard/AIThreatOverview';
 
 export default function Analytics() {
   const [timeRange, setTimeRange] = useState(30);
@@ -107,6 +108,9 @@ export default function Analytics() {
 
         {/* Main Content */}
         <div className="max-w-7xl mx-auto px-6 py-12">
+          <div className="mb-6">
+            <AIThreatOverview />
+          </div>
           {scans.length === 0 ? (
             <motion.div
               initial={{ opacity: 0 }}

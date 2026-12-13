@@ -22,6 +22,7 @@ import Methodology from './pages/Methodology';
 import Government from './pages/Government';
 import ThankYou from './pages/ThankYou';
 import FeedbackAdmin from './pages/FeedbackAdmin';
+import AIGuard from './pages/AIGuard';
 import FeedbackWidget from '@/components/feedback/FeedbackWidget';
 import Login from '@/pages/Login';
 import Register from '@/pages/Register';
@@ -99,6 +100,7 @@ const AuthenticatedApp = () => {
           }
         />
       ))}
+      <Route path="/AIGuard" element={<LayoutWrapper currentPageName="AIGuard"><AIGuard /></LayoutWrapper>} />
       <Route path="/ThreatIntel" element={<LayoutWrapper currentPageName="ThreatIntel"><ThreatIntel /></LayoutWrapper>} />
       <Route path="/RedTeam" element={<LayoutWrapper currentPageName="RedTeam"><RedTeam /></LayoutWrapper>} />
       <Route path="/Projects" element={<LayoutWrapper currentPageName="Projects"><Projects /></LayoutWrapper>} />
