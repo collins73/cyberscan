@@ -240,7 +240,7 @@ export default function Landing() {
           >
             {[
               { value: 'Allow · Flag · Block', label: 'Guardrail Enforcement' },
-              { value: '5', label: 'AI Threat Categories' },
+              { value: '20', label: 'OWASP LLM & ML Threat Categories' },
               { value: 'Audit-Ready', label: 'Evidence for Every Decision' },
             ].map(stat => (
               <div key={stat.label} className="text-center">

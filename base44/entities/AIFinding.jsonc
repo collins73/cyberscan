@@ -2,13 +2,29 @@
   "name": "AIFinding",
   "type": "object",
   "properties": {
+    "source": {
+      "type": "string",
+      "enum": [
+        "check",
+        "assessment"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "check"
+    },
     "check_id": {
       "type": "string",
-      "description": "Reference to the AICheck"
+      "description": "Reference to the AICheck (runtime findings)"
+    },
+    "assessment_id": {
+      "type": "string",
+      "description": "Reference to the AIAssessment (system findings)"
     },
     "category": {
       "type": "string",
-      "description": "Threat category key"
+      "description": "OWASP ID, e.g. LLM01 or ML05"
     },
     "severity": {
       "type": "string",
@@ -42,7 +58,8 @@
       "type": "string",
       "enum": [
         "input",
-        "output"
+        "output",
+        "system"
       ]
     },
     "title": {
@@ -53,7 +70,6 @@
     }
   },
   "required": [
-    "check_id",
     "category"
   ],
   "rls": {

@@ -8,22 +8,24 @@
     },
     "category": {
       "type": "string",
-      "description": "Threat category key, e.g. prompt_injection, input_integrity, sensitive_data_leakage, unsafe_output, system_prompt_extraction"
+      "description": "OWASP ID of the threat category, e.g. LLM01 Prompt Injection or ML01 Input Manipulation Attack"
     },
     "applies_to": {
       "type": "string",
       "enum": [
         "input",
         "output",
-        "both"
+        "both",
+        "system"
       ],
       "enumColors": [
         "blue",
         "purple",
-        "gray"
+        "gray",
+        "pink"
       ],
       "default": "both",
-      "description": "Whether the guardrail checks AI inputs, model outputs, or both"
+      "description": "AI inputs, model outputs, both, or the system design (assessments)"
     },
     "severity": {
       "type": "string",

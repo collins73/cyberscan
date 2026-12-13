@@ -21,7 +21,7 @@ export default function GuardrailRow({ guardrail, onUpdate, onDelete }) {
       <div className="min-w-0 flex-1">
         <p className="text-white font-semibold truncate">{g.name}</p>
         <p className="text-xs text-slate-500">
-          {categoryLabel(g.category)} · applies to {g.applies_to || 'both'}{g.description ? ` · ${g.description}` : ''}
+          <span className="font-mono text-cyan-400">{categoryLabel(g.category)}</span> · applies to {g.applies_to === 'system' ? 'system design' : g.applies_to || 'both'}{g.description ? ` · ${g.description}` : ''}
         </p>
       </div>
       <InlineSelect value={g.severity} options={SEVERITIES} onChange={(v) => onUpdate(g.id, { severity: v })} className={SEVERITY_STYLES[g.severity]} />

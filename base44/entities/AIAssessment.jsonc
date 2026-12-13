@@ -1,0 +1,184 @@
+{
+  "name": "AIAssessment",
+  "type": "object",
+  "properties": {
+    "system_name": {
+      "type": "string"
+    },
+    "model_source": {
+      "type": "string",
+      "maxLength": 5000
+    },
+    "dependencies": {
+      "type": "string",
+      "maxLength": 5000
+    },
+    "training_data": {
+      "type": "string",
+      "maxLength": 5000
+    },
+    "rag_setup": {
+      "type": "string",
+      "maxLength": 5000
+    },
+    "agent_tools": {
+      "type": "string",
+      "maxLength": 5000
+    },
+    "access_controls": {
+      "type": "string",
+      "maxLength": 5000
+    },
+    "document_text": {
+      "type": "string",
+      "maxLength": 5000,
+      "description": "Preview of an attached text document"
+    },
+    "file_uri": {
+      "type": "string",
+      "description": "Private file attached to the assessment"
+    },
+    "file_name": {
+      "type": "string"
+    },
+    "finding_count": {
+      "type": "number",
+      "default": 0
+    },
+    "assessed_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Categories that had a basis to assess"
+    },
+    "highest_severity": {
+      "type": "string",
+      "enum": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "enumColors": [
+        "gray",
+        "green",
+        "yellow",
+        "red",
+        "red"
+      ]
+    },
+    "duration": {
+      "type": "number"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "owasp_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "reasoning": {
+            "type": "string"
+          },
+          "mitigation": {
+            "type": "string"
+          },
+          "detector": {
+            "type": "string"
+          },
+          "guardrail_id": {
+            "type": "string"
+          },
+          "guardrail_name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "finding_count": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "system_name"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

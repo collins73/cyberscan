@@ -27,6 +27,7 @@ export default function AnalyzeForm() {
       setCheck(res.data.check);
       queryClient.invalidateQueries({ queryKey: ['aiChecks'] });
       queryClient.invalidateQueries({ queryKey: ['aiThreatOverview'] });
+      queryClient.invalidateQueries({ queryKey: ['owaspFindings'] });
       notifyScanComplete();
     } catch (e) {
       setError(e.response?.data?.error || e.message);
@@ -48,7 +49,7 @@ export default function AnalyzeForm() {
           </Select>
         </div>
         <div>
-          <label className="text-xs uppercase text-slate-400 mb-1.5 block">AI input (prompt, document, web page or tool output)</label>
+          <label className="text-xs uppercase text-slate-400 mb-1.5 block">AI input (prompt, retrieved context, document or tool output)</label>
           <Textarea value={input} onChange={(e) => setInput(e.target.value)} rows={9} placeholder="Paste the prompt or content the model will read..." className="bg-slate-950 border-slate-700 text-slate-200 font-mono text-sm" />
         </div>
         <div>

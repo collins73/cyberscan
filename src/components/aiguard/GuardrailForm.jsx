@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { THREAT_CATEGORIES, SEVERITIES, ACTIONS } from '@/lib/aiThreats';
 
-const EMPTY = { name: '', category: 'prompt_injection', applies_to: 'both', severity: 'high', action: 'flag', description: '', enabled: true };
+const EMPTY = { name: '', category: 'LLM01', applies_to: 'both', severity: 'high', action: 'flag', description: '', enabled: true };
 
 function Field({ label, value, onChange, options }) {
   return (
@@ -42,9 +42,9 @@ export default function GuardrailForm({ open, onClose, onSave }) {
             <label className="text-xs uppercase text-slate-400 mb-1 block">Name</label>
             <Input value={form.name} onChange={(e) => set('name')(e.target.value)} placeholder="e.g. Block jailbreaks in support chat" className="bg-slate-950 border-slate-700 text-slate-200" />
           </div>
-          <Field label="Threat category" value={form.category} onChange={set('category')} options={Object.entries(THREAT_CATEGORIES).map(([k, c]) => [k, c.label])} />
+          <Field label="Threat category" value={form.category} onChange={set('category')} options={Object.values(THREAT_CATEGORIES).map((c) => [c.id, `${c.id} ${c.name}`])} />
           <div className="grid grid-cols-3 gap-3">
-            <Field label="Applies to" value={form.applies_to} onChange={set('applies_to')} options={[['input', 'Input'], ['output', 'Output'], ['both', 'Both']]} />
+            <Field label="Applies to" value={form.applies_to} onChange={set('applies_to')} options={[['input', 'Input'], ['output', 'Output'], ['both', 'Both'], ['system', 'System']]} />
             <Field label="Severity" value={form.severity} onChange={set('severity')} options={SEVERITIES.map((s) => [s, s])} />
             <Field label="Action" value={form.action} onChange={set('action')} options={ACTIONS.map((a) => [a, a])} />
           </div>

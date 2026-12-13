@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShieldCheck, ShieldX, ShieldAlert } from 'lucide-react';
 import FindingCard from './FindingCard';
+import CoverageList from './CoverageList';
 import { VERDICT_STYLES } from '@/lib/aiThreats';
 
 const VERDICT_INFO = {
@@ -27,6 +28,7 @@ export default function CheckResult({ check }) {
         </div>
       </div>
       {(check.findings || []).map((f, i) => <FindingCard key={i} finding={f} />)}
+      <CoverageList coverage={check.coverage} />
     </div>
   );
 }
