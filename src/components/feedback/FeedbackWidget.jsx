@@ -29,7 +29,7 @@ export default function FeedbackWidget() {
             className="w-[calc(100vw-2rem)] max-w-sm rounded-xl border border-cyan-500/30 bg-slate-900/95 backdrop-blur-xl shadow-2xl shadow-cyan-500/10 p-4"
           >
             <div className="flex items-start justify-between gap-2 mb-3">
-              <p className="text-sm font-semibold text-white">How is SentryGuardian working for you?</p>
+              <p className="text-sm font-semibold text-white">How is DDC-AI-Cybersecurity working for you?</p>
               <button onClick={close} aria-label="Dismiss" className="-mt-2 -mr-2 w-9 h-9 flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
                 <X className="w-4 h-4" />
               </button>

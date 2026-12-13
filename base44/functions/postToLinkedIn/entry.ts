@@ -15,7 +15,7 @@ Deno.serve(async (req) => {
   const profile = await profileRes.json();
   const authorUrn = `urn:li:person:${profile.sub}`;
 
-  const postText = `🔐 Just launched SentryGuardian — an AI-powered security platform that scans your code for vulnerabilities in seconds.
+  const postText = `🔐 Just launched DDC-AI-Cybersecurity — an AI-powered security platform that scans your code for vulnerabilities in seconds.
 
 ✅ Detects SQL Injection, XSS, RCE & 20+ vulnerability types
 🤖 AI-generated fixes with one-click GitHub Pull Requests
@@ -27,7 +27,7 @@ Built for developers who take security seriously. 🛡️
 
 👉 https://cyber-security-code-scan.base44.app
 
-#SentryGuardian #CyberSecurity #DevSecOps #AppSec #AI #CodeSecurity #Vulnerability #SecureCode #Developer`;
+#DDC-AI-Cybersecurity #CyberSecurity #DevSecOps #AppSec #AI #CodeSecurity #Vulnerability #SecureCode #Developer`;
 
   const postRes = await fetch('https://api.linkedin.com/v2/ugcPosts', {
     method: 'POST',

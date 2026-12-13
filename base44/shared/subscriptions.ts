@@ -1,9 +1,9 @@
 // Shared subscription logic used by confirmSubscription and syncSubscriptions.
 
 export const TIERS = {
-  Premium: { name: "SentryGuardian Premium (monthly)", amount: 1900 },
-  Pro: { name: "SentryGuardian Pro (monthly)", amount: 4900 },
-  Enterprise: { name: "SentryGuardian Enterprise (monthly)", amount: 9900 },
+  Premium: { name: "DDC-AI-Cybersecurity Premium (monthly)", amount: 1900 },
+  Pro: { name: "DDC-AI-Cybersecurity Pro (monthly)", amount: 4900 },
+  Enterprise: { name: "DDC-AI-Cybersecurity Enterprise (monthly)", amount: 9900 },
 };
 
 export const TRIAL_DAYS = 60;

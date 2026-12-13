@@ -36,7 +36,7 @@ const CURL_EXAMPLE = `curl -X POST ${APP_ORIGIN}/functions/scanCodeApi \\
     "language": "python"
   }'`;
 
-const YAML_EXAMPLE = `name: SentryGuardian Security Scan
+const YAML_EXAMPLE = `name: DDC-AI-Cybersecurity Security Scan
 on: [pull_request]
 
 jobs:
@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run SentryGuardian Scan
+      - name: Run DDC-AI-Cybersecurity Scan
         run: |
           curl -X POST ${APP_ORIGIN}/functions/scanRepositoryApi \\
             -H "Authorization: Bearer \${{ secrets.CODEGUARD_API_KEY }}" \\
@@ -144,7 +144,7 @@ export default function DeveloperPortal() {
               v{RELEASE_VERSION}
             </span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-3">SentryGuardian Security API</h1>
+          <h1 className="text-4xl md:text-5xl font-extrabold mb-3">DDC-AI-Cybersecurity Security API</h1>
           <p className="text-slate-400 text-lg">Security-as-a-Service for Developers</p>
         </header>
 
@@ -236,8 +236,8 @@ export default function DeveloperPortal() {
             <Github className="w-5 h-5 text-cyan-400" />
             <h2 className="text-2xl font-bold">GitHub Action</h2>
           </div>
-          <p className="text-slate-400 text-sm mb-4">Add SentryGuardian to your CI pipeline to scan every pull request:</p>
-          <CodeBlock code={YAML_EXAMPLE} label=".github/workflows/codeguard.yml" />
+          <p className="text-slate-400 text-sm mb-4">Add DDC-AI-Cybersecurity to your CI pipeline to scan every pull request:</p>
+          <CodeBlock code={YAML_EXAMPLE} label=".github/workflows/ddc-ai-cybersecurity.yml" />
         </section>
 
         {/* Pricing */}
@@ -245,7 +245,7 @@ export default function DeveloperPortal() {
           <h2 className="text-2xl font-bold mb-6 text-center">Pricing</h2>
           <PricingPlans />
           <p className="text-slate-500 text-xs text-center mt-6 max-w-2xl mx-auto">
-            What "verification" means: SentryGuardian tests whether the remediated code path remains susceptible to the
+            What "verification" means: DDC-AI-Cybersecurity tests whether the remediated code path remains susceptible to the
             specific TTPs associated with the mapped CVE. Verification reflects resistance to the tested attack chains
             at the time of testing — it is not a certification of overall security.
           </p>

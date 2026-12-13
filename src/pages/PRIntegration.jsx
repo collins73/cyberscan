@@ -101,7 +101,7 @@ export default function PRIntegration() {
               <li>Click "Run Now" to check the open PRs of your active repositories (PRs already scanned are skipped)</li>
               <li>Changed code files in each PR are scanned by the AI security engine</li>
               <li>A vulnerability summary comment is posted directly on the PR</li>
-              <li>Scan results are saved to SentryGuardian analytics</li>
+              <li>Scan results are saved to DDC-AI-Cybersecurity analytics</li>
             </ol>
           </motion.div>
 

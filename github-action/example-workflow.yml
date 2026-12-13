@@ -10,11 +10,11 @@ on:
 jobs:
   codeguard-scan:
     runs-on: ubuntu-latest
-    name: SentryGuardian Security Scan
+    name: DDC-AI-Cybersecurity Security Scan
     steps:
       - uses: actions/checkout@v4
       
-      - name: Run SentryGuardian Scan
+      - name: Run DDC-AI-Cybersecurity Scan
         uses: rebelagents/codeguard-action@v1
         with:
           api_key: ${{ secrets.CODEGUARD_API_KEY }}

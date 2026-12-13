@@ -10,7 +10,7 @@ export const SECTIONS = [
     icon: 'shield',
     color: 'cyan',
     content: [
-      { type: 'para', text: 'SentryGuardian is an AI security platform built on guardrails. It sits between your AI and the world: it checks AI inputs (user prompts, retrieved context, documents, web content and tool output) and model outputs for threats such as prompt injection, jailbreaks, hidden instructions and tampered input, then allows, flags or blocks them according to the guardrails you define. Every finding shows the evidence, the guardrail that triggered and the action taken.' },
+      { type: 'para', text: 'DDC-AI-Cybersecurity is an AI security platform built on guardrails. It sits between your AI and the world: it checks AI inputs (user prompts, retrieved context, documents, web content and tool output) and model outputs for threats such as prompt injection, jailbreaks, hidden instructions and tampered input, then allows, flags or blocks them according to the guardrails you define. Every finding shows the evidence, the guardrail that triggered and the action taken.' },
       { type: 'para', text: 'Guardrail coverage spans the OWASP Top 10 for LLM Applications (2025) and the OWASP Machine Learning Security Top 10 (2023). Threats that show up in a single prompt or response are checked at runtime; threats that live in your system design, data or model pipeline are covered by a system assessment.' },
       { type: 'para', text: 'The second capability is verification of AI-written code. You can scan code, files and GitHub repositories for vulnerabilities, map findings to CWE, CVEs and MITRE ATT&CK techniques used by documented threat actors (APT28, Lazarus Group, FIN7), open fix pull requests, and keep audit-ready evidence for SOC 2, PCI DSS and OWASP reviews.' },
       { type: 'para', text: 'This manual walks through every screen of the app as it exists today. Section 15 explains the methodology and the limits of what AI Guard and code verification can tell you.' },
@@ -29,7 +29,7 @@ export const SECTIONS = [
         'See How It Works: scrolls to the step-by-step walkthrough on the same page.',
         'View Sample Report: opens an example verification report.',
         'Enter Dashboard (top right, "Dashboard" on phones): opens the Dashboard.',
-        'Launch SentryGuardian (bottom of the page): opens AI Guard.',
+        'Launch DDC-AI-Cybersecurity (bottom of the page): opens AI Guard.',
         'Sign In / Sign Out: in the top bar. App pages require you to be signed in; you are sent to the sign-in page if you are not.',
         'Pricing, User Manual and Developer API: links in the top bar (in the menu icon on phones).',
       ] },
@@ -52,7 +52,7 @@ export const SECTIONS = [
       { type: 'heading', text: 'Pages with their own header' },
       { type: 'para', text: 'Threat Intel, Monitoring, Alerts Dashboard, Projects, Policy Engine, PR Integration and Red Team use their own page header instead of the top navigation bar. Click "Pages" in that header to jump to any page: Dashboard, AI Guard, Code Scan, Threat Intel, Monitoring, Projects, Policy Engine, PR Integration, Alerts Dashboard, Red Team or Manual. The Home and Scanner buttons are still there too.' },
       { type: 'heading', text: 'Feedback' },
-      { type: 'para', text: 'The Feedback button in the bottom corner of every page lets you tell us how SentryGuardian is working for you, with an optional comment.' },
+      { type: 'para', text: 'The Feedback button in the bottom corner of every page lets you tell us how DDC-AI-Cybersecurity is working for you, with an optional comment.' },
     ],
   },
   {
@@ -299,12 +299,12 @@ export const SECTIONS = [
     icon: 'github',
     color: 'blue',
     content: [
-      { type: 'para', text: 'PR Integration scans the changed code files in open GitHub pull requests and posts a "SentryGuardian Security Analysis" comment on each PR. Open it from More in the top navigation, or from the Pages menu.' },
+      { type: 'para', text: 'PR Integration scans the changed code files in open GitHub pull requests and posts a "DDC-AI-Cybersecurity Security Analysis" comment on each PR. Open it from More in the top navigation, or from the Pages menu.' },
       { type: 'steps', items: [
         'Connect your GitHub account with "Connect GitHub" on the Repository tab of Code Scan. Scanning pull requests uses that connection.',
         'Under "Add Repository", type the repository in owner/repo format (for example acme/my-app) and click "Add".',
         'Watched repositories appear under "Watched Repositories" with the time they were last checked. Click the Active / Paused badge to pause or resume a repository, or the trash icon to remove it.',
-        'Click "Run Now" to scan the open PRs of all active repositories. PRs that already have a SentryGuardian comment are skipped.',
+        'Click "Run Now" to scan the open PRs of all active repositories. PRs that already have a DDC-AI-Cybersecurity comment are skipped.',
         '"Last Run Results" lists each PR scanned with its score and number of issues.',
       ] },
       { type: 'para', text: 'The PR comment shows the security score, a count of critical, high, medium and low issues, the files scanned and an expandable entry per finding with its description and recommendation. If the PR contains text that tries to instruct the automated reviewer, the comment says manual review is required.' },
@@ -362,11 +362,11 @@ export const SECTIONS = [
     icon: 'shield',
     color: 'violet',
     content: [
-      { type: 'para', text: 'SentryGuardian\'s code analysis runs in four stages. All threat actor intelligence comes from public, citable sources: MITRE ATT&CK®, CVE/NVD, CWE, and public advisories (CISA, vendor threat research). No classified, proprietary, or non-public intelligence is used.' },
+      { type: 'para', text: 'DDC-AI-Cybersecurity\'s code analysis runs in four stages. All threat actor intelligence comes from public, citable sources: MITRE ATT&CK®, CVE/NVD, CWE, and public advisories (CISA, vendor threat research). No classified, proprietary, or non-public intelligence is used.' },
       { type: 'steps', items: [
         'Detection and classification: static analysis identifies findings and classifies each against CWE, with a CVSS score and associated CVE references for known-vulnerable dependencies.',
         'Technique mapping: each finding\'s weakness class is mapped to the MITRE ATT&CK techniques it enables (e.g., SQL injection / CWE-89 maps to Exploit Public-Facing Application / T1190), plus the threat actors publicly documented using them.',
-        'Fix verification: after a fix is applied, SentryGuardian re-analyzes the remediated code path and checks path closure (does the unsafe pattern still exist?), variant susceptibility (are equivalent exploit variants still open?), and regression scope (did the fix introduce new findings?).',
+        'Fix verification: after a fix is applied, DDC-AI-Cybersecurity re-analyzes the remediated code path and checks path closure (does the unsafe pattern still exist?), variant susceptibility (are equivalent exploit variants still open?), and regression scope (did the fix introduce new findings?).',
         'Evidence generation: verified findings compile into a report with CWE/CVE references, ATT&CK technique IDs, verification results, and mappings to OWASP Top 10, PCI DSS, and SOC 2 control areas.',
       ] },
       { type: 'heading', text: 'What "Verified" Does NOT Mean' },
@@ -383,7 +383,7 @@ export const SECTIONS = [
         'A system assessment is based only on the details and document you provide. It is not an audit or penetration test, and categories without enough detail are reported as not assessed rather than passed.',
         'Results reflect the guardrails enabled at the time of the check. A disabled guardrail means its category was not checked.',
       ] },
-      { type: 'note', text: 'The full, scrutinizable methodology is published at /methodology. Responsible disclosure and methodology questions: collinsd73@gmail.com. MITRE ATT&CK® is a registered trademark of The MITRE Corporation; SentryGuardian is not affiliated with or endorsed by MITRE, NIST, OWASP, or any government agency.' },
+      { type: 'note', text: 'The full, scrutinizable methodology is published at /methodology. Responsible disclosure and methodology questions: collinsd73@gmail.com. MITRE ATT&CK® is a registered trademark of The MITRE Corporation; DDC-AI-Cybersecurity is not affiliated with or endorsed by MITRE, NIST, OWASP, or any government agency.' },
     ],
   },
 ];

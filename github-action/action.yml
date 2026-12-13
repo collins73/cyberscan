@@ -1,12 +1,12 @@
-name: 'SentryGuardian Security Scan'
-description: 'Scan your code for security vulnerabilities using SentryGuardian API'
+name: 'DDC-AI-Cybersecurity Security Scan'
+description: 'Scan your code for security vulnerabilities using DDC-AI-Cybersecurity API'
 branding:
   icon: 'shield'
   color: 'purple'
 
 inputs:
   api_key:
-    description: 'Your SentryGuardian API key'
+    description: 'Your DDC-AI-Cybersecurity API key'
     required: true
   scan_type:
     description: 'Type of scan: code or repository'
@@ -36,7 +36,7 @@ outputs:
 runs:
   using: 'composite'
   steps:
-    - name: Run SentryGuardian Scan
+    - name: Run DDC-AI-Cybersecurity Scan
       shell: bash
       env:
         CODEGUARD_API_KEY: ${{ inputs.api_key }}
@@ -44,7 +44,7 @@ runs:
         FAIL_ON_CRITICAL: ${{ inputs.fail_on_critical }}
         FAIL_ON_HIGH: ${{ inputs.fail_on_high }}
       run: |
-        echo "🛡️ SentryGuardian Security Scan"
+        echo "🛡️ DDC-AI-Cybersecurity Security Scan"
         echo "========================="
         
         REPO_URL="https://github.com/${{ github.repository }}"

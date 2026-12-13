@@ -46,7 +46,7 @@ export default function AppNav() {
           <div className="p-2 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg">
             <Shield className="w-5 h-5 text-black" />
           </div>
-          <span className="text-xl font-bold text-white">SentryGuardian</span>
+          <span className="text-xl font-bold text-white">DDC-AI-Cybersecurity</span>
           <span className="hidden xl:inline text-[10px] font-bold tracking-wider text-green-400 border border-green-500/40 bg-green-500/10 rounded px-1.5 py-0.5">
             AI Security Guardrails
           </span>

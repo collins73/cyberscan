@@ -1,8 +1,8 @@
-# SentryGuardian
+# DDC-AI-Cybersecurity
 
 **AI-Powered Security Analysis Platform**
 
-SentryGuardian is an advanced security analysis tool that leverages artificial intelligence to scan code for vulnerabilities, simulate exploits, and provide automated remediation through GitHub pull requests.
+DDC-AI-Cybersecurity is an advanced security analysis tool that leverages artificial intelligence to scan code for vulnerabilities, simulate exploits, and provide automated remediation through GitHub pull requests.
 
 ## Features
 
@@ -78,7 +78,7 @@ SentryGuardian is an advanced security analysis tool that leverages artificial i
 #### PR Security Scanning
 1. Go to **PR Integration**
 2. Add your GitHub repositories (format: `owner/repo`)
-3. SentryGuardian will automatically scan new pull requests
+3. DDC-AI-Cybersecurity will automatically scan new pull requests
 4. Security findings are posted as PR comments
 
 #### Red Team Testing
@@ -156,7 +156,7 @@ For issues, feature requests, or contributions, please open an issue on GitHub.
 
 ## License
 
-Proprietary - SentryGuardian © 2026
+Proprietary - DDC-AI-Cybersecurity © 2026
 
 ---
 

@@ -16,7 +16,7 @@ export default function DataSources() {
         <h2 className="text-xl font-bold">Our Data Sources</h2>
       </div>
       <p className="text-slate-400 text-sm leading-relaxed mb-4">
-        All threat actor intelligence used in SentryGuardian comes from public, citable sources:
+        All threat actor intelligence used in DDC-AI-Cybersecurity comes from public, citable sources:
       </p>
       <div className="space-y-3">
         {SOURCES.map(s => (
@@ -28,7 +28,7 @@ export default function DataSources() {
       </div>
       <div className="bg-cyan-500/5 border border-cyan-500/20 rounded-xl p-4 mt-4 text-sm text-slate-300 leading-relaxed">
         We do not use classified, proprietary, or non-public threat intelligence. Every actor-to-technique
-        association SentryGuardian displays can be traced to a public MITRE ATT&CK group page or an equivalent
+        association DDC-AI-Cybersecurity displays can be traced to a public MITRE ATT&CK group page or an equivalent
         public source, and our reports cite the relevant technique IDs so your team can verify the mapping independently.
       </div>
     </section>

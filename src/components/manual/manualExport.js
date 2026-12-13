@@ -32,12 +32,12 @@ function blockHtml(block) {
 function manualHtml(extraHead = '') {
   const toc = SECTIONS.map((s) => `<li>${escapeHtml(s.title)}</li>`).join('');
   const body = SECTIONS.map((s) => `<h2>${escapeHtml(s.title)}</h2>${s.content.map(blockHtml).join('')}`).join('');
-  return `<!DOCTYPE html><html ${extraHead}><head><meta charset="utf-8"><title>SentryGuardian Operations Manual v${MANUAL_VERSION}</title><style>${STYLES}</style></head><body>
-    <h1>SentryGuardian Operations Manual</h1>
+  return `<!DOCTYPE html><html ${extraHead}><head><meta charset="utf-8"><title>DDC-AI-Cybersecurity Operations Manual v${MANUAL_VERSION}</title><style>${STYLES}</style></head><body>
+    <h1>DDC-AI-Cybersecurity Operations Manual</h1>
     <p class="subtitle">End-User Guide · Version ${MANUAL_VERSION} · ${today()}</p>
     <h4>Table of Contents</h4><ul class="toc">${toc}</ul>
     ${body}
-    <p class="subtitle" style="margin-top:32px">SentryGuardian Operations Manual · Version ${MANUAL_VERSION} · © ${new Date().getFullYear()} Demayne Collins. All rights reserved.</p>
+    <p class="subtitle" style="margin-top:32px">DDC-AI-Cybersecurity Operations Manual · Version ${MANUAL_VERSION} · © ${new Date().getFullYear()} Demayne Collins. All rights reserved.</p>
   </body></html>`;
 }
 
@@ -47,7 +47,7 @@ export function downloadWord() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `SentryGuardian_Operations_Manual_v${MANUAL_VERSION}.doc`;
+  a.download = `DDC-AI-Cybersecurity_Operations_Manual_v${MANUAL_VERSION}.doc`;
   a.click();
   URL.revokeObjectURL(url);
 }

@@ -1,4 +1,4 @@
-# 🛡️ SentryGuardian GitHub Action
+# 🛡️ DDC-AI-Cybersecurity GitHub Action
 
 Automated security scanning for your CI/CD pipeline. Scans your codebase on every pull request and blocks merges when critical vulnerabilities are found.
 
@@ -18,11 +18,11 @@ on:
 jobs:
   codeguard-scan:
     runs-on: ubuntu-latest
-    name: SentryGuardian Security Scan
+    name: DDC-AI-Cybersecurity Security Scan
     steps:
       - uses: actions/checkout@v4
       
-      - name: Run SentryGuardian Scan
+      - name: Run DDC-AI-Cybersecurity Scan
         uses: collins73/cyberscan/github-action@main
         with:
           api_key: ${{ secrets.CODEGUARD_API_KEY }}
@@ -35,7 +35,7 @@ jobs:
 1. Get a free API key at `https://cyber-security-code-scan.base44.app/functions/getApiDocs`
 2. Add `CODEGUARD_API_KEY` to your repo's **Settings → Secrets → Actions**
 3. Copy the workflow above into `.github/workflows/security.yml`
-4. Push — SentryGuardian will scan every PR automatically
+4. Push — DDC-AI-Cybersecurity will scan every PR automatically
 
 ## What It Scans
 
@@ -56,7 +56,7 @@ jobs:
 
 | Input | Required | Default | Description |
 |---|---|---|---|
-| `api_key` | ✅ | — | Your SentryGuardian API key |
+| `api_key` | ✅ | — | Your DDC-AI-Cybersecurity API key |
 | `scan_type` | ❌ | `repository` | `code` or `repository` |
 | `fail_on_critical` | ❌ | `true` | Fail build on critical vulns |
 | `fail_on_high` | ❌ | `false` | Fail build on high vulns |
@@ -81,7 +81,7 @@ jobs:
 
 ## Full API
 
-SentryGuardian also offers:
+DDC-AI-Cybersecurity also offers:
 - **OWASP API Top 10** scanner (`/scanApiSecurity`)
 - **Compliance reports** for SOC 2, HIPAA, PCI DSS (`/generateComplianceReport`)
 - **Webhook notifications** for Enterprise tier
