@@ -1,12 +1,8 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { API_CORS, authenticateApiKey, dailyLimitResponse, recordApiUsage } from '../../shared/apiKeys.ts';
 
 Deno.serve(async (req) => {
-  const corsHeaders = {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-    'Content-Type': 'application/json'
-  };
+  const corsHeaders = API_CORS;
 
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
   if (req.method !== 'POST') return Response.json({ error_code: 'METHOD_NOT_ALLOWED', message: 'Use POST' }, { status: 405, headers: corsHeaders });
@@ -14,30 +10,13 @@ Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
 
-    // Extract API key from Authorization header
-    const authHeader = req.headers.get('Authorization') || '';
-    const apiKey = authHeader.replace('Bearer ', '');
-    if (!apiKey) return Response.json({ error_code: 'UNAUTHORIZED', message: 'Missing Authorization Bearer token' }, { status: 401, headers: corsHeaders });
-
-    // Hash and authenticate
-    const encoder = new TextEncoder();
-    const hashBuffer = await crypto.subtle.digest('SHA-256', encoder.encode(apiKey));
-    const keyHash = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
-    const keys = await base44.asServiceRole.entities.ApiKey.filter({ key_hash: keyHash });
-    if (!keys || keys.length === 0 || !keys[0].is_active) {
-      return Response.json({ error_code: 'UNAUTHORIZED', message: 'Invalid or deactivated API key' }, { status: 401, headers: corsHeaders });
+    const keyRecord = await authenticateApiKey(base44, req);
+    if (!keyRecord) {
+      return Response.json({ error_code: 'UNAUTHORIZED', message: 'Missing, invalid or deactivated API key' }, { status: 401, headers: corsHeaders });
     }
-    const keyRecord = keys[0];
 
-    // Check rate limit
-    const tiers = await base44.asServiceRole.entities.PricingTier.filter({ name: keyRecord.tier });
-    const tier = tiers && tiers.length > 0 ? tiers[0] : { scan_limit_daily: 10 };
-    const today = new Date(); today.setHours(0, 0, 0, 0);
-    const logs = await base44.asServiceRole.entities.UsageLog.filter({ api_key_id: keyRecord.id });
-    const todayCount = (logs || []).filter(l => new Date(l.created_date) >= today).length;
-    if (todayCount >= tier.scan_limit_daily) {
-      return Response.json({ error_code: 'RATE_LIMITED', message: `Daily scan limit (${tier.scan_limit_daily}) exceeded`, details: 'Upgrade your tier for more scans' }, { status: 429, headers: { ...corsHeaders, 'Retry-After': '86400' } });
-    }
+    const limited = await dailyLimitResponse(base44, keyRecord);
+    if (limited) return limited;
 
     // Parse request body
     const body = await req.json();
@@ -114,16 +93,7 @@ Deno.serve(async (req) => {
       completed_at: new Date().toISOString()
     });
 
-    // Log usage
-    await base44.asServiceRole.entities.UsageLog.create({
-      api_key_id: keyRecord.id,
-      scan_id: scanId,
-      endpoint: '/api/v1/scan/code',
-      response_status: 200
-    });
-
-    // Update last used
-    await base44.asServiceRole.entities.ApiKey.update(keyRecord.id, { last_used_at: new Date().toISOString() });
+    await recordApiUsage(base44, keyRecord, scanId, '/api/v1/scan/code');
 
     return Response.json({ scan_id: scanId, status: 'completed', results: summary }, { headers: corsHeaders });
   } catch (e) {

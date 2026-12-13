@@ -33,6 +33,27 @@
       ],
       "default": "user_prompt"
     },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "app",
+        "api"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "app",
+      "description": "Where the check came from: the AI Guard Analyze tab or the Guardrail Check API"
+    },
+    "api_owner_id": {
+      "type": "string",
+      "description": "For API checks: the user id of the API key's owner"
+    },
+    "api_key_id": {
+      "type": "string",
+      "description": "For API checks: the API key used"
+    },
     "verdict": {
       "type": "string",
       "enum": [

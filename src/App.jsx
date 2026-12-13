@@ -23,6 +23,7 @@ import Government from './pages/Government';
 import ThankYou from './pages/ThankYou';
 import FeedbackAdmin from './pages/FeedbackAdmin';
 import AIGuard from './pages/AIGuard';
+import AIGuardSampleReport from './pages/AIGuardSampleReport';
 import FeedbackWidget from '@/components/feedback/FeedbackWidget';
 import Login from '@/pages/Login';
 import Register from '@/pages/Register';
@@ -40,7 +41,7 @@ const LayoutWrapper = ({ children, currentPageName }) => Layout ?
   <Layout currentPageName={currentPageName}>{children}</Layout>
   : <>{children}</>;
 
-const PUBLIC_PATHS = ['/DeveloperPortal', '/SampleReport', '/Security', '/Methodology', '/methodology', '/Government', '/ThankYou', '/login', '/register', '/forgot-password', '/reset-password', '/mfa'];
+const PUBLIC_PATHS = ['/DeveloperPortal', '/SampleReport', '/AIGuardSampleReport', '/Security', '/Methodology', '/methodology', '/Government', '/ThankYou', '/login', '/register', '/forgot-password', '/reset-password', '/mfa'];
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, isAuthenticated, navigateToLogin } = useAuth();
@@ -51,6 +52,7 @@ const AuthenticatedApp = () => {
       <Routes>
         <Route path="/DeveloperPortal" element={<DeveloperPortal />} />
         <Route path="/SampleReport" element={<SampleReport />} />
+        <Route path="/AIGuardSampleReport" element={<AIGuardSampleReport />} />
         <Route path="/Security" element={<Security />} />
         <Route path="/Methodology" element={<Methodology />} />
         <Route path="/methodology" element={<Methodology />} />
@@ -111,6 +113,7 @@ const AuthenticatedApp = () => {
       <Route path="/OperationsManual" element={<OperationsManual />} />
       <Route path="/DeveloperPortal" element={<DeveloperPortal />} />
       <Route path="/SampleReport" element={<SampleReport />} />
+      <Route path="/AIGuardSampleReport" element={<AIGuardSampleReport />} />
       <Route path="/Security" element={<Security />} />
       <Route path="/Methodology" element={<Methodology />} />
       <Route path="/methodology" element={<Methodology />} />

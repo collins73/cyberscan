@@ -36,6 +36,7 @@ export default function CheckHistory() {
             <button onClick={() => setOpenId(open ? null : c.id)} className="w-full flex items-center gap-3 p-4 text-left">
               {open ? <ChevronDown className="w-4 h-4 text-slate-500" /> : <ChevronRight className="w-4 h-4 text-slate-500" />}
               <Pill className={VERDICT_STYLES[c.verdict]}>{c.verdict}</Pill>
+              {c.origin === 'api' && <Pill className="text-purple-300 bg-purple-500/10 border-purple-500/30">API</Pill>}
               <span className="flex-1 min-w-0 truncate text-sm text-slate-300 font-mono">{c.input_text}</span>
               <span className="hidden sm:inline text-xs text-slate-500">{SOURCE_TYPES[c.source_type]}</span>
               <span className="text-xs text-slate-500">{c.finding_count} findings</span>

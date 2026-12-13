@@ -82,6 +82,9 @@ export default function SampleReport() {
           >
             Verify Your Codebase
           </Button>
+          <button onClick={() => navigate('/AIGuardSampleReport')} className="block mx-auto mt-4 text-sm text-cyan-400 hover:text-cyan-300 underline-offset-4 hover:underline">
+            See the AI Guard sample audit report
+          </button>
         </div>
       </div>
     </div>

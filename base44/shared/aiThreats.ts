@@ -117,6 +117,16 @@ export async function ensureGuardrails(base44, user) {
   return existing.concat(created);
 }
 
+// Guardrails for an API caller, read as service role without writing anything. Until the owner has opened
+// AI Guard (which saves the defaults), the default guardrails stand in for any missing category.
+export async function ownerGuardrails(base44, owner) {
+  const existing = (await base44.asServiceRole.entities.Guardrail.filter({ created_by_id: owner.id }, '-created_date', 200))
+    .map((g) => ({ ...g, category: normalizeCategory(g.category) }));
+  if ((owner.guardrails_seeded || 0) >= CATALOG_VERSION) return existing;
+  const have = new Set(existing.map((g) => g.category));
+  return existing.concat(DEFAULT_GUARDRAILS.filter((g) => !have.has(g.category)).map((g) => ({ ...g, enabled: true })));
+}
+
 // The strictest enabled guardrail for a category (optionally limited to one location).
 export function strictestGuardrail(guardrails, category, location) {
   const applies = (g) => !location || !g.applies_to || g.applies_to === 'both' || g.applies_to === location;

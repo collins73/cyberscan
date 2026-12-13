@@ -22,6 +22,10 @@
       "type": "string",
       "description": "Reference to the AIAssessment (system findings)"
     },
+    "api_owner_id": {
+      "type": "string",
+      "description": "For findings from API checks: the user id of the API key's owner"
+    },
     "category": {
       "type": "string",
       "description": "OWASP ID, e.g. LLM01 or ML05"

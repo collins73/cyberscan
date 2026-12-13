@@ -107,6 +107,15 @@ export const SECTIONS = [
       { type: 'para', text: 'Shows all 20 categories in two groups (LLM Top 10 and ML Top 10), with how many are guarded. Each row shows the OWASP ID and name, how it is checked (Runtime check, System assessment, or Runtime + assessment), whether a guardrail is On (with its strictest action) or Off, and the number of findings recorded. Click a row to see the category description and example indicators.' },
       { type: 'heading', text: 'History' },
       { type: 'para', text: 'Lists your past runtime checks, newest first, with the verdict, a preview of the input, the source, the number of findings and the time. Click a check to see its full result. Use "Load more" for older checks. System assessments are listed on the Assess System tab.' },
+      { type: 'heading', text: 'Guardrail Check API' },
+      { type: 'para', text: 'Your own applications can run the same check as the Analyze tab through the API. Send a POST request to /functions/checkGuardrailsApi on this site with the header "Authorization: Bearer YOUR_API_KEY". Create the key on the Developer API page; it uses the same keys, tiers and daily limits as the code scanning API.' },
+      { type: 'list', items: [
+        'Request body: input (required, the AI input text), sourceType (optional: user_prompt, document, web_content, tool_output or other) and output (optional, a model output). Each text can be up to 50,000 characters.',
+        'The check uses the enabled guardrails of the account that owns the key. When several guardrails match, the strictest action wins.',
+        'Response: check_id, action (allow, flag or block), highest_severity, finding_count and findings. Each finding has its OWASP ID and category, title, severity, location, evidence, the guardrail that triggered and the action.',
+        'Errors: 401 for a missing or invalid key, 400 for missing or oversized input, 403 when the account\'s trial has ended without a plan, 429 when the daily limit is reached.',
+      ] },
+      { type: 'para', text: 'The Developer API page has a copy-ready cURL example and an example response.' },
     ],
   },
   {
