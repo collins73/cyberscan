@@ -35,7 +35,7 @@ export default function ComparisonSection() {
           </h2>
           <p className="text-slate-400 max-w-2xl mx-auto leading-relaxed">
             Tools like GitHub Advanced Security and Snyk are excellent at finding and fixing vulnerabilities —
-            run SentientGuardian alongside what you already have to verify the fixes hold and produce the evidence.
+            run SentryGuardian alongside what you already have to verify the fixes hold and produce the evidence.
           </p>
         </div>
 
@@ -46,7 +46,7 @@ export default function ComparisonSection() {
                 <th className="px-4 py-4 text-left font-medium w-2/5">Capability</th>
                 <th className="px-4 py-4 text-center font-medium">GitHub Advanced Security<br />+ Copilot Autofix</th>
                 <th className="px-4 py-4 text-center font-medium">Snyk</th>
-                <th className="px-4 py-4 text-center font-semibold text-cyan-400 bg-cyan-500/5">SentientGuardian</th>
+                <th className="px-4 py-4 text-center font-semibold text-cyan-400 bg-cyan-500/5">SentryGuardian</th>
               </tr>
             </thead>
             <tbody>
@@ -72,9 +72,9 @@ export default function ComparisonSection() {
 
         {/* FAQ */}
         <div className="max-w-2xl mx-auto mt-12 bg-slate-900/60 border border-slate-800 rounded-xl p-6">
-          <h3 className="font-bold text-white mb-3">"We already use Copilot Autofix — why SentientGuardian?"</h3>
+          <h3 className="font-bold text-white mb-3">"We already use Copilot Autofix — why SentryGuardian?"</h3>
           <p className="text-slate-400 text-sm leading-relaxed">
-            Keep using it — it's great at generating fixes fast. SentientGuardian answers the question Autofix doesn't:
+            Keep using it — it's great at generating fixes fast. SentryGuardian answers the question Autofix doesn't:
             did that fix actually defeat the attack chain a real adversary would use? You get verification
             evidence you can hand to an auditor, mapped to the threat actors targeting your industry.
           </p>

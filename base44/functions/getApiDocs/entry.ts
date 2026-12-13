@@ -3,7 +3,7 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
 
   const docs = {
-    name: "SentientGuardian Security API",
+    name: "SentryGuardian Security API",
     version: "1.1.0",
     base_url: "https://cyber-security-code-scan.base44.app/functions",
     description: "Security-as-a-Service API — scan code snippets, GitHub repos, and APIs for vulnerabilities. Generate compliance reports for SOC 2, HIPAA, PCI DSS, and OWASP.",

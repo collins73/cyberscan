@@ -1,8 +1,8 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
-const README_CONTENT = `# 🛡️ SentientGuardian — AI-Powered Security Analysis Platform
+const README_CONTENT = `# 🛡️ SentryGuardian — AI-Powered Security Analysis Platform
 
-SentientGuardian is a focused AI-driven security platform that helps developers and security teams identify, analyze, and track code vulnerabilities. It provides three core modules accessible from a unified navigation bar.
+SentryGuardian is a focused AI-driven security platform that helps developers and security teams identify, analyze, and track code vulnerabilities. It provides three core modules accessible from a unified navigation bar.
 
 ---
 

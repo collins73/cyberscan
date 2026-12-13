@@ -1,4 +1,4 @@
-// SentientGuardian Version Tracking - Dynamic runtime versioning
+// SentryGuardian Version Tracking - Dynamic runtime versioning
 
 export const getAppVersion = (scans = [], deployments = [], alerts = []) => {
   const major = 3; // Current major version with monitoring & CI/CD

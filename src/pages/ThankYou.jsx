@@ -29,7 +29,7 @@ export default function ThankYou() {
 
         <h1 className="text-2xl font-bold mb-2">
           {status === 'checking' && 'Confirming your payment...'}
-          {status === 'active' && `Welcome to SentientGuardian ${tier}`}
+          {status === 'active' && `Welcome to SentryGuardian ${tier}`}
           {status === 'processing' && 'Payment processing'}
           {status === 'none' && 'No pending subscription found'}
           {status === 'guest' && 'Thanks for subscribing'}

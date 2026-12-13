@@ -14,7 +14,7 @@
         "red",
         "gray"
       ],
-      "description": "How SentientGuardian is working for the user"
+      "description": "How SentryGuardian is working for the user"
     },
     "comment": {
       "type": "string",

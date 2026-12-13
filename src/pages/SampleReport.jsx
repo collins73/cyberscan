@@ -24,7 +24,7 @@ export default function SampleReport() {
           </button>
           <div className="flex items-center gap-2">
             <Shield className="w-4 h-4 text-cyan-400" />
-            <span className="font-bold text-sm">SentientGuardian</span>
+            <span className="font-bold text-sm">SentryGuardian</span>
             <NavAuthButton />
           </div>
         </div>
@@ -73,7 +73,7 @@ export default function SampleReport() {
         <div className="text-center bg-gradient-to-br from-cyan-500/10 to-blue-500/10 border border-cyan-500/20 rounded-2xl p-8">
           <h2 className="text-2xl font-bold mb-2">Get this report for your codebase</h2>
           <p className="text-slate-400 text-sm mb-5 max-w-lg mx-auto">
-            Every SentientGuardian verification run produces an audit-ready report like this one — mapped to threat actor TTPs and your compliance frameworks.
+            Every SentryGuardian verification run produces an audit-ready report like this one — mapped to threat actor TTPs and your compliance frameworks.
           </p>
           <Button
             onClick={() => navigate('/Scanner')}

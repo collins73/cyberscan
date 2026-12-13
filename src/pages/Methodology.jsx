@@ -33,7 +33,7 @@ export default function Methodology() {
           </button>
           <div className="flex items-center gap-2">
             <Shield className="w-4 h-4 text-cyan-400" />
-            <span className="font-bold text-sm">SentientGuardian</span>
+            <span className="font-bold text-sm">SentryGuardian</span>
             <NavAuthButton />
           </div>
         </div>
@@ -42,9 +42,9 @@ export default function Methodology() {
       <div className="max-w-3xl mx-auto px-6 py-14">
         {/* Intro */}
         <header className="mb-12">
-          <h1 className="text-4xl font-extrabold mb-4 leading-tight">How SentientGuardian Works: Our Adversary Emulation Methodology</h1>
+          <h1 className="text-4xl font-extrabold mb-4 leading-tight">How SentryGuardian Works: Our Adversary Emulation Methodology</h1>
           <p className="text-slate-300 leading-relaxed mb-4">
-            SentientGuardian is built on a simple premise: finding a vulnerability tells you a door exists.
+            SentryGuardian is built on a simple premise: finding a vulnerability tells you a door exists.
             Verifying a fix tells you the door is actually closed. This page explains exactly how we do
             that — what our adversary emulation is, where our data comes from, what our verification tests
             do, and just as importantly, what they don't do.
@@ -74,7 +74,7 @@ export default function Methodology() {
               that says "fixed" without evidence.
             </p>
             <p className="bg-cyan-500/5 border border-cyan-500/20 rounded-xl p-4">
-              SentientGuardian sits after detection and remediation in your workflow. It answers one question:{' '}
+              SentryGuardian sits after detection and remediation in your workflow. It answers one question:{' '}
               <span className="font-semibold text-cyan-300">does the remediated code path remain susceptible
               to the specific adversary techniques associated with this vulnerability class?</span>
             </p>
@@ -90,7 +90,7 @@ export default function Methodology() {
             <h2 className="text-xl font-bold">Threat Actor Profiles</h2>
           </div>
           <p className="text-slate-300 text-sm leading-relaxed mb-4">
-            SentientGuardian maintains profiles for documented threat groups — including APT28, Lazarus Group,
+            SentryGuardian maintains profiles for documented threat groups — including APT28, Lazarus Group,
             and FIN7 — consisting of:
           </p>
           <ol className="space-y-2.5 mb-4">
@@ -102,7 +102,7 @@ export default function Methodology() {
             ))}
           </ol>
           <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-5 text-sm text-slate-400 leading-relaxed">
-            When SentientGuardian maps a finding in your code to a threat actor, it means: <em className="text-slate-300">this
+            When SentryGuardian maps a finding in your code to a threat actor, it means: <em className="text-slate-300">this
             vulnerability class enables techniques this group is publicly documented using, and your industry
             profile matches their documented targeting.</em> It does not mean this group is attacking you, has
             attacked you, or will attack you. The mapping is a prioritization and communication tool grounded
@@ -131,7 +131,7 @@ export default function Methodology() {
             ))}
           </div>
           <p className="text-slate-400 text-sm leading-relaxed">
-            These mappings are provided as audit evidence support. SentientGuardian is not a certification body,
+            These mappings are provided as audit evidence support. SentryGuardian is not a certification body,
             and its reports do not constitute compliance certification — they document your vulnerability
             management and remediation verification process, which is the evidence auditors ask for.
           </p>
@@ -165,7 +165,7 @@ export default function Methodology() {
 
         <footer className="border-t border-slate-800 pt-6">
           <p className="text-slate-600 text-xs italic leading-relaxed">
-            MITRE ATT&CK® is a registered trademark of The MITRE Corporation. SentientGuardian is not affiliated
+            MITRE ATT&CK® is a registered trademark of The MITRE Corporation. SentryGuardian is not affiliated
             with or endorsed by MITRE, NIST, or any government agency.
           </p>
         </footer>

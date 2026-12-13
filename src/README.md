@@ -1,8 +1,8 @@
-# SentientGuardian
+# SentryGuardian
 
 **AI-Powered Security Analysis Platform**
 
-SentientGuardian is an advanced security analysis tool that leverages artificial intelligence to scan code for vulnerabilities, simulate exploits, and provide automated remediation through GitHub pull requests.
+SentryGuardian is an advanced security analysis tool that leverages artificial intelligence to scan code for vulnerabilities, simulate exploits, and provide automated remediation through GitHub pull requests.
 
 ## Features
 
@@ -78,7 +78,7 @@ SentientGuardian is an advanced security analysis tool that leverages artificial
 #### PR Security Scanning
 1. Go to **PR Integration**
 2. Add your GitHub repositories (format: `owner/repo`)
-3. SentientGuardian will automatically scan new pull requests
+3. SentryGuardian will automatically scan new pull requests
 4. Security findings are posted as PR comments
 
 #### Red Team Testing
@@ -156,7 +156,7 @@ For issues, feature requests, or contributions, please open an issue on GitHub.
 
 ## License
 
-Proprietary - SentientGuardian © 2026
+Proprietary - SentryGuardian © 2026
 
 ---
 

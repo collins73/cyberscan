@@ -170,7 +170,7 @@ Deno.serve(async (req) => {
         scan_frequency: scansInRange.length > 0 ? `${scansInRange.length} scans over ${rangeDays} days` : 'No scans in period',
         last_scan_date: scansInRange.length > 0 ? scansInRange[scansInRange.length - 1].created_date : null,
         targets_scanned: [...scannedTargets],
-        scanner_version: 'SentientGuardian API v1.0.0',
+        scanner_version: 'SentryGuardian API v1.0.0',
         methodology: 'Static Application Security Testing (SAST) via pattern-based vulnerability detection with CWE classification'
       }
     };

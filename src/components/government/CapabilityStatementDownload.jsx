@@ -90,7 +90,7 @@ export default function CapabilityStatementDownload() {
       heading('Contact');
       paragraph(cs.contact_info || [cp.contact_email, cp.contact_phone, cp.website].filter(Boolean).join('  |  '));
 
-      doc.save('SentientGuardian-Capability-Statement.pdf');
+      doc.save('SentryGuardian-Capability-Statement.pdf');
     } catch (err) {
       setError(err?.message || 'Failed to generate the document.');
     }

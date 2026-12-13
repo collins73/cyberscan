@@ -1,12 +1,12 @@
-name: 'SentientGuardian Security Scan'
-description: 'Scan your code for security vulnerabilities using SentientGuardian API'
+name: 'SentryGuardian Security Scan'
+description: 'Scan your code for security vulnerabilities using SentryGuardian API'
 branding:
   icon: 'shield'
   color: 'purple'
 
 inputs:
   api_key:
-    description: 'Your SentientGuardian API key'
+    description: 'Your SentryGuardian API key'
     required: true
   scan_type:
     description: 'Type of scan: code or repository'
@@ -36,7 +36,7 @@ outputs:
 runs:
   using: 'composite'
   steps:
-    - name: Run SentientGuardian Scan
+    - name: Run SentryGuardian Scan
       shell: bash
       env:
         CODEGUARD_API_KEY: ${{ inputs.api_key }}
@@ -44,7 +44,7 @@ runs:
         FAIL_ON_CRITICAL: ${{ inputs.fail_on_critical }}
         FAIL_ON_HIGH: ${{ inputs.fail_on_high }}
       run: |
-        echo "🛡️ SentientGuardian Security Scan"
+        echo "🛡️ SentryGuardian Security Scan"
         echo "========================="
         
         REPO_URL="https://github.com/${{ github.repository }}"

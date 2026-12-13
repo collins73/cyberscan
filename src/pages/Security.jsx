@@ -35,17 +35,17 @@ const SECTIONS = [
     icon: Brain,
     title: 'Your code is never used for training',
     points: [
-      'SentientGuardian does not train any models on your code, ever.',
-      'Analysis is performed through managed LLM APIs that process your code transiently to produce findings. Your code is not added to any SentientGuardian training dataset.',
+      'SentryGuardian does not train any models on your code, ever.',
+      'Analysis is performed through managed LLM APIs that process your code transiently to produce findings. Your code is not added to any SentryGuardian training dataset.',
     ],
   },
   {
     icon: Lock,
     title: 'Access & transport',
     points: [
-      'All traffic between your browser, SentientGuardian, and the GitHub API is encrypted in transit (TLS).',
-      'Repository scans use your own GitHub account via OAuth — you connect it yourself, scans run under your token, and you can revoke access at any time from your GitHub settings. If you haven\'t connected an account, scans fall back to SentientGuardian\'s read-only service credential.',
-      'GitHub access is read-only for scanning. SentientGuardian only writes to your repository when you explicitly request a fix pull request.',
+      'All traffic between your browser, SentryGuardian, and the GitHub API is encrypted in transit (TLS).',
+      'Repository scans use your own GitHub account via OAuth — you connect it yourself, scans run under your token, and you can revoke access at any time from your GitHub settings. If you haven\'t connected an account, scans fall back to SentryGuardian\'s read-only service credential.',
+      'GitHub access is read-only for scanning. SentryGuardian only writes to your repository when you explicitly request a fix pull request.',
       'API keys are stored as SHA-256 hashes — the raw key is shown once and never persisted.',
     ],
   },
@@ -65,7 +65,7 @@ export default function Security() {
           </button>
           <div className="flex items-center gap-2">
             <Shield className="w-4 h-4 text-cyan-400" />
-            <span className="font-bold text-sm">SentientGuardian</span>
+            <span className="font-bold text-sm">SentryGuardian</span>
             <NavAuthButton />
           </div>
         </div>
@@ -76,7 +76,7 @@ export default function Security() {
           <h1 className="text-4xl font-extrabold mb-3">How We Handle Your Code</h1>
           <p className="text-slate-400 leading-relaxed">
             A security tool asking for repository access should be held to the highest standard.
-            This page describes exactly what SentientGuardian accesses, stores, and discards — nothing more than what the current system actually does.
+            This page describes exactly what SentryGuardian accesses, stores, and discards — nothing more than what the current system actually does.
           </p>
         </header>
 

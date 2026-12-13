@@ -12,7 +12,7 @@ import NavAuthButton from '@/components/landing/NavAuthButton';
 const COMPLIANCE_POINTS = [
   {
     title: 'CMMC 2.0 Readiness',
-    desc: 'SentientGuardian verification evidence supports CMMC 2.0 practices around secure software development, vulnerability remediation, and audit documentation for DIB subcontractors.',
+    desc: 'SentryGuardian verification evidence supports CMMC 2.0 practices around secure software development, vulnerability remediation, and audit documentation for DIB subcontractors.',
   },
   {
     title: 'NIST SP 800-171',
@@ -20,7 +20,7 @@ const COMPLIANCE_POINTS = [
   },
   {
     title: 'Set-Aside & Sole-Source Eligibility',
-    desc: 'As an SDVOSB, SentientGuardian is eligible for SDVOSB set-aside and sole-source awards, helping agencies and primes meet small business subcontracting goals.',
+    desc: 'As an SDVOSB, SentryGuardian is eligible for SDVOSB set-aside and sole-source awards, helping agencies and primes meet small business subcontracting goals.',
   },
 ];
 
@@ -95,7 +95,7 @@ export default function Government() {
             <h2 className="text-2xl font-bold">Real Adversary TTP Emulation</h2>
           </div>
           <p className="text-slate-400 text-sm mb-6 max-w-3xl">
-            SentientGuardian doesn't just scan for vulnerabilities — it replays attack chains mapped to named threat
+            SentryGuardian doesn't just scan for vulnerabilities — it replays attack chains mapped to named threat
             actors using MITRE ATT&amp;CK TTPs, then verifies that applied fixes actually defeat them. The same
             adversaries targeting the defense industrial base are the adversaries we emulate.
           </p>
@@ -130,7 +130,7 @@ export default function Government() {
         <footer className="border-t border-slate-800 pt-8 text-center text-slate-500 text-sm">
           <div className="flex items-center justify-center gap-2 mb-3">
             <Shield className="w-4 h-4 text-cyan-500" />
-            <span className="text-slate-400 font-semibold">SentientGuardian</span>
+            <span className="text-slate-400 font-semibold">SentryGuardian</span>
           </div>
           <SDVOSBBadge />
           <p className="mt-3">© {new Date().getFullYear()} Demayne Collins. All rights reserved.</p>
