@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 
-export const DEMO_VIDEO_URL = 'https://base44.app/api/apps/6a700903be72faf7af3c09a5/files/mp/public/6a700903be72faf7af3c09a5/ab6669be9f05e9b484cbf1611854eefb_ddc-ai-cybersecurity-demo.mp4';
+export const DEMO_VIDEO_URL = 'https://base44.app/api/apps/6a700903be72faf7af3c09a5/files/mp/public/6a700903be72faf7af3c09a5/0821a52b52c58ca3beaa6afa53656149_ddc-ai-cybersecurity-demo-with-music.mp4';
 
 export default function DemoVideoSection() {
   useEffect(() => {
