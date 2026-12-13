@@ -1,4 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { canUseAI, TRIAL_DAYS } from '../../shared/subscriptions.ts';
+
+const MAX_FILES_LIMIT = 80;
 
 // Supported code file extensions
 const CODE_EXTENSIONS = new Set([
@@ -109,7 +112,7 @@ async function analyzeFileBatch(files, base44) {
   const combinedCode = files.map(f => `\n\n// === FILE: ${f.path} ===\n${f.content}`).join('');
   const fileList = files.map(f => f.path).join(', ');
 
-  const response = await base44.integrations.Core.InvokeLLM({
+  const response = await base44.asServiceRole.integrations.Core.InvokeLLM({
     prompt: `You are an expert cybersecurity code analyst. Analyze the following code files for security vulnerabilities.
 
 Files being analyzed: ${fileList}
@@ -296,8 +299,13 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
+    if (!(await canUseAI(base44, user))) {
+      return Response.json({ error: `Your ${TRIAL_DAYS}-day free trial has ended. Upgrade to keep using AI features.` }, { status: 403 });
+    }
+
     const body = await req.json();
-    const { repoUrl, projectId, projectName, maxFiles = 30 } = body;
+    const { repoUrl, projectId, projectName } = body;
+    const maxFiles = Math.min(Math.max(Number(body.maxFiles) || 30, 1), MAX_FILES_LIMIT);
     // Treat empty/whitespace branch as "auto-detect" so we use the repo's default branch
     const requestedBranch = (body.branch || '').trim() || null;
 
