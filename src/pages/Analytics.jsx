@@ -19,6 +19,7 @@ import WidgetSelector from '../components/dashboard/WidgetSelector';
 import ComprehensiveReport from '../components/dashboard/ComprehensiveReport';
 import OptimizationRecommendations from '../components/system/OptimizationRecommendations';
 import VulnerabilityHeatmap from '../components/analytics/VulnerabilityHeatmap';
+import MonthlyReport from '@/components/report/monthly/MonthlyReport';
 
 export default function Analytics() {
   const [timeRange, setTimeRange] = useState(30);
@@ -138,6 +139,10 @@ export default function Analytics() {
                   alerts={alerts}
                   metrics={allMetrics} 
                 />
+              </motion.div>
+
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+                <MonthlyReport />
               </motion.div>
 
               {/* Metrics Overview */}
