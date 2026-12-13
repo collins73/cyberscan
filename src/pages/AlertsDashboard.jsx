@@ -4,6 +4,8 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bell, Shield, AlertTriangle, CheckCircle, XCircle, Clock, Filter, Trash2, Eye, Calendar, BarChart3, Activity, Globe, Crosshair, Settings, RefreshCw, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import PageJumpMenu from '@/components/PageJumpMenu';
+import ScheduledScansSection from '@/components/schedules/ScheduledScansSection';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { useNavigate } from 'react-router-dom';
@@ -196,39 +198,8 @@ export default function AlertsDashboard() {
             })}
           </div>
 
-          {/* Scheduled Scans quick view */}
-          {scheduledScans.length > 0 && (
-            <div>
-              <h2 className="text-white font-bold text-lg mb-3 flex items-center gap-2">
-                <Calendar className="w-5 h-5 text-cyan-400" /> Scheduled Scans
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                {scheduledScans.slice(0, 6).map(scan => (
-                  <Card key={scan.id} className={`bg-slate-900/60 border ${scan.enabled ? 'border-cyan-500/20' : 'border-slate-800 opacity-50'}`}>
-                    <CardContent className="p-4">
-                      <div className="flex items-start justify-between">
-                        <div className="min-w-0">
-                          <h3 className="text-white font-semibold text-sm truncate">{scan.name}</h3>
-                          <p className="text-slate-500 text-xs truncate mt-0.5">{scan.target}</p>
-                        </div>
-                        <Badge className={scan.enabled ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30 text-xs' : 'bg-slate-700 text-slate-400 text-xs'}>
-                          {scan.frequency}
-                        </Badge>
-                      </div>
-                      <div className="flex items-center gap-3 mt-2 text-xs text-slate-500">
-                        {scan.last_run && <span>Last: {new Date(scan.last_run).toLocaleDateString()}</span>}
-                        {scan.last_vuln_count > 0 && <span className="text-orange-400">{scan.last_vuln_count} vulns</span>}
-                        {scan.total_runs > 0 && <span>{scan.total_runs} runs</span>}
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-              {scheduledScans.length > 6 && (
-                <p className="text-slate-500 text-xs mt-2">+{scheduledScans.length - 6} more — manage in Scanner</p>
-              )}
-            </div>
-          )}
+          {/* Scheduled Scans */}
+          <ScheduledScansSection scans={scheduledScans} />
 
           {/* Alerts List */}
           <div>

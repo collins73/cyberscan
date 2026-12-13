@@ -9,7 +9,7 @@ import useMySubscription from '@/hooks/useMySubscription';
 import startCheckout from '@/lib/startCheckout';
 
 const PLANS = [
-  { name: 'Free', price: '$0', per: ' for 60 days', limit: '60-day free trial', features: ['Vulnerability detection', 'Basic threat actor mapping', 'OWASP Top 10 categorization', 'Community support'], accent: 'border-slate-700' },
+  { name: 'Free', price: '$0', per: ' for 60 days', limit: '60-day free trial', features: ['AI Guard guardrail checks on prompts and model outputs', 'AI system assessments', 'OWASP LLM Top 10 and ML Top 10 coverage', 'Vulnerability detection', 'Basic threat actor mapping', 'OWASP Top 10 categorization', 'Community support'], accent: 'border-slate-700' },
   { name: 'Premium', price: '$19', per: '/mo', limit: 'Verify every fix', features: ['Everything in Free, no time limit', 'Fix verification against mapped TTPs', 'PR-attached verification comments', 'Email support'], accent: 'border-blue-500/50' },
   { name: 'Pro', price: '$49', per: '/mo', limit: 'Evidence at scale', features: ['Everything in Premium', 'Audit-ready report exports', 'Compliance mapping (OWASP, PCI DSS, SOC 2)', 'Multi-repo dashboards', 'Priority support'], accent: 'border-cyan-500/50', highlighted: true },
   { name: 'Enterprise', price: '$99', per: '/mo', limit: 'Full program coverage', features: ['Everything in Pro', 'Enterprise API tier', 'Organization-wide policies', 'Dedicated support'], accent: 'border-violet-500/50' },

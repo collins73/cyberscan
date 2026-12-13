@@ -10,6 +10,7 @@ import { useNavigate } from 'react-router-dom';
 import SDVOSBBadge from '@/components/government/SDVOSBBadge';
 import PricingPlans from '@/components/pricing/PricingPlans';
 import NavAuthButton from '@/components/landing/NavAuthButton';
+import { RELEASE_VERSION } from '@/lib/appRelease';
 
 // Developer Portal v1.0
 
@@ -24,7 +25,10 @@ const ENDPOINTS = [
 ];
 
 
-const CURL_EXAMPLE = `curl -X POST https://your-app.base44.app/functions/scanCodeApi \\
+// Examples use the address this page is served from, so they stay correct on any domain.
+const APP_ORIGIN = typeof window !== 'undefined' ? window.location.origin : '';
+
+const CURL_EXAMPLE = `curl -X POST ${APP_ORIGIN}/functions/scanCodeApi \\
   -H "Authorization: Bearer YOUR_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -42,7 +46,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Run CodeGuard Scan
         run: |
-          curl -X POST https://your-app.base44.app/functions/scanRepositoryApi \\
+          curl -X POST ${APP_ORIGIN}/functions/scanRepositoryApi \\
             -H "Authorization: Bearer \${{ secrets.CODEGUARD_API_KEY }}" \\
             -H "Content-Type: application/json" \\
             -d '{"repo": "\${{ github.repository }}"}'`;
@@ -137,7 +141,7 @@ export default function DeveloperPortal() {
               <Shield className="w-6 h-6 text-black" />
             </div>
             <span className="text-[11px] font-bold tracking-wider text-cyan-400 border border-cyan-500/40 bg-cyan-500/10 rounded px-2 py-1">
-              v1.1.0
+              v{RELEASE_VERSION}
             </span>
           </div>
           <h1 className="text-4xl md:text-5xl font-extrabold mb-3">CodeGuard Security API</h1>

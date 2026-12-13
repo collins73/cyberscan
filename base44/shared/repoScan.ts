@@ -22,8 +22,11 @@ export function parseRepo(repoUrl) {
   return match ? { owner: match[1], repo: match[2] } : null;
 }
 
+// token may be null for anonymous access to public repositories.
 export function githubHeaders(token) {
-  return { 'Authorization': `token ${token}`, 'Accept': 'application/vnd.github.v3+json' };
+  const headers = { 'Accept': 'application/vnd.github.v3+json', 'User-Agent': 'CodeGuard' };
+  if (token) headers['Authorization'] = `token ${token}`;
+  return headers;
 }
 
 // Fetch repository metadata (throws a readable error when inaccessible)
@@ -94,6 +97,11 @@ export async function fetchRepoFiles(owner, repo, branch, token) {
 
 // Fetch file content from GitHub
 async function fetchFileContent(owner, repo, filePath, branch, token) {
+  // Anonymous: read raw files, which does not count against the GitHub API rate limit
+  if (!token) {
+    const raw = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${filePath}`);
+    return raw.ok ? await raw.text() : null;
+  }
   const res = await fetch(
     `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}?ref=${branch}`,
     { headers: githubHeaders(token) }

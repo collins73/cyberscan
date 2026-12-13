@@ -28,15 +28,19 @@ async function runSchedule(base44, schedule) {
     if (!parsed) return await fail('Invalid GitHub repository URL.');
     const { owner: repoOwner, repo } = parsed;
 
-    const token = secrets.get('GITHUB_TOKEN');
-    if (!token) return await fail('No GitHub access is configured for scheduled scans.');
-    const headers = githubHeaders(token);
-    const info = await getRepoInfo(repoOwner, repo, headers);
-    // A scheduled run has no signed-in user, so it uses the app's shared GitHub access.
-    // Only admins may use that for private repositories (same rule as manual scans).
-    if (info.private && owner.role !== 'admin') {
-      return await fail('Private repositories can only be scheduled by an admin. Scan this repository manually from Code Scan.');
+    // A scheduled run has no signed-in user. Public repositories are read anonymously;
+    // only admin-owned schedules may use the app's shared GitHub token (same rule as manual scans).
+    let token = null;
+    let info = await getRepoInfo(repoOwner, repo, githubHeaders(null)).catch(() => null);
+    if (!info || info.private) {
+      if (owner.role !== 'admin') {
+        return await fail('This repository is private or could not be reached. Private repositories can only be scheduled by an admin; scan it manually from Code Scan.');
+      }
+      token = secrets.get('GITHUB_TOKEN') || null;
+      if (!token) return await fail('No GitHub token is configured for private repositories.');
+      info = await getRepoInfo(repoOwner, repo, githubHeaders(token));
     }
+    const headers = githubHeaders(token);
 
     const branch = await resolveBranch(repoOwner, repo, (schedule.branch || '').trim() || null, headers);
     const allFiles = await fetchRepoFiles(repoOwner, repo, branch, token);

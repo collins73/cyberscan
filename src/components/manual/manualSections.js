@@ -1,5 +1,7 @@
 // Operations Manual content. Single source for the page and the Word/PDF downloads.
-export const MANUAL_VERSION = '1.2';
+import { RELEASE_VERSION } from '@/lib/appRelease';
+
+export const MANUAL_VERSION = RELEASE_VERSION;
 
 export const SECTIONS = [
   {
@@ -42,20 +44,13 @@ export const SECTIONS = [
         'Code Scan: scan code, files and GitHub repositories.',
         'Threat Intel: risk prioritization, CVE correlation, threat actors and threat landscape.',
         'Monitoring: deployed applications and their security status.',
+        'More: a dropdown with Projects, Policy Engine, PR Integration, Alerts Dashboard and Red Team.',
         'Manual: this Operations Manual.',
         'Feedback: shown to admins only; lists feedback submitted through the Feedback button.',
         'Sign In / Sign Out: at the right end of the bar.',
       ] },
-      { type: 'heading', text: 'Pages that are not in the top navigation' },
-      { type: 'para', text: 'Some pages have no link in the top bar. Open them by adding the path to the app address in your browser (for example .../Projects):' },
-      { type: 'list', items: [
-        'Projects: /Projects',
-        'Policy Engine: /PolicyEngine',
-        'PR Integration: /PRIntegration',
-        'Alerts Dashboard: /AlertsDashboard',
-        'Red Team: /RedTeam. Also reachable from the "Red Team" button on the Policy Engine page and the "Threat Actor Attack Chains" card on the Home page.',
-      ] },
-      { type: 'note', text: 'Threat Intel, Monitoring, Alerts, Projects, Policy Engine, PR Integration and Red Team use their own page header instead of the top navigation bar. Use the Home, Scanner and Analytics buttons in that header to move around (Analytics opens the Dashboard).' },
+      { type: 'heading', text: 'Pages with their own header' },
+      { type: 'para', text: 'Threat Intel, Monitoring, Alerts Dashboard, Projects, Policy Engine, PR Integration and Red Team use their own page header instead of the top navigation bar. Click "Pages" in that header to jump to any page: Dashboard, AI Guard, Code Scan, Threat Intel, Monitoring, Projects, Policy Engine, PR Integration, Alerts Dashboard, Red Team or Manual. The Home and Scanner buttons are still there too.' },
       { type: 'heading', text: 'Feedback' },
       { type: 'para', text: 'The Feedback button in the bottom corner of every page lets you tell us how CodeGuard is working for you, with an optional comment.' },
     ],
@@ -238,7 +233,7 @@ export const SECTIONS = [
     icon: 'bell',
     color: 'amber',
     content: [
-      { type: 'para', text: 'Open the Alerts Dashboard at /AlertsDashboard. Alerts are created by code scans with critical or high-severity issues, by Monitoring checks, and by policy evaluations that fail a policy with "Alert on Violation" turned on. AI Guard checks do not create alerts. The list refreshes every 30 seconds.' },
+      { type: 'para', text: 'Open the Alerts Dashboard from More in the top navigation, or from the Pages menu. Alerts are created by code scans with critical or high-severity issues, by Monitoring checks, and by policy evaluations that fail a policy with "Alert on Violation" turned on. AI Guard checks do not create alerts. The list refreshes every 30 seconds.' },
       { type: 'list', items: [
         'Active: new alerts that need attention.',
         'Acknowledged: alerts that have been seen and are being worked on.',
@@ -251,7 +246,16 @@ export const SECTIONS = [
         'Use the trash icon to delete an alert.',
       ] },
       { type: 'heading', text: 'Scheduled scans' },
-      { type: 'para', text: 'The summary cards at the top include a Scheduled Scans count, and up to six scheduled scans are shown with their frequency, last run, runs and issue count. This is a read-only view: the app currently has no screen for creating or editing scheduled scans.' },
+      { type: 'para', text: 'Scheduled scans scan a GitHub repository automatically. They are managed in the Scheduled Scans section of the Alerts Dashboard, and the Scheduled Scans card at the top counts the active ones.' },
+      { type: 'steps', items: [
+        'Click "New schedule".',
+        'Enter a Name and the Repository (https://github.com/owner/repo or owner/repo). Optionally enter a Branch; leave it empty to use the default branch.',
+        'Choose a Frequency (Daily, Weekly or Monthly) and, optionally, a Project.',
+        'Click "Save schedule". Due schedules are checked every hour, so the first run happens within the hour.',
+        'Each card shows the last run, next run, number of runs, issues found, the security score and the result of the last run.',
+        'Use the switch to pause or resume a schedule, the pencil icon to edit it and the trash icon to delete it.',
+      ] },
+      { type: 'note', text: 'Each run scans up to 30 files and uses AI credits, and needs an active trial or paid plan. Anyone can schedule public repositories; private repositories can only be scheduled by an admin. Results are recorded on the schedule card; the full scan and any alerts it creates are visible to admins.' },
     ],
   },
   {
@@ -260,7 +264,7 @@ export const SECTIONS = [
     icon: 'code',
     color: 'teal',
     content: [
-      { type: 'para', text: 'Projects group scans by repository or team. Open the page at /Projects.' },
+      { type: 'para', text: 'Projects group scans by repository or team. Open it from More in the top navigation, or from the Pages menu.' },
       { type: 'steps', items: [
         'Click "New Project".',
         'Enter a Project Name and, optionally, a Description, Repository URL and Primary Language, then click "Create Project".',
@@ -276,7 +280,7 @@ export const SECTIONS = [
     icon: 'lock',
     color: 'rose',
     content: [
-      { type: 'para', text: 'The Policy Engine checks code scan results against your security standards. Open it at /PolicyEngine. It has three tabs: Policies, Run Evaluation and Compliance Reports.' },
+      { type: 'para', text: 'The Policy Engine checks code scan results against your security standards. Open it from More in the top navigation, or from the Pages menu. It has three tabs: Policies, Run Evaluation and Compliance Reports.' },
       { type: 'steps', items: [
         'Click "New Policy" (or "Create First Policy" if you have none).',
         'Enter a Policy Name, choose a Framework (OWASP Top 10, PCI DSS, GDPR, HIPAA, SOC 2, NIST, ISO 27001 or Custom) and an optional Description.',
@@ -295,7 +299,7 @@ export const SECTIONS = [
     icon: 'github',
     color: 'blue',
     content: [
-      { type: 'para', text: 'PR Integration scans the changed code files in open GitHub pull requests and posts a "CodeGuard Security Analysis" comment on each PR. Open it at /PRIntegration.' },
+      { type: 'para', text: 'PR Integration scans the changed code files in open GitHub pull requests and posts a "CodeGuard Security Analysis" comment on each PR. Open it from More in the top navigation, or from the Pages menu.' },
       { type: 'steps', items: [
         'Connect your GitHub account with "Connect GitHub" on the Repository tab of Code Scan. Scanning pull requests uses that connection.',
         'Under "Add Repository", type the repository in owner/repo format (for example acme/my-app) and click "Add".',
@@ -304,7 +308,7 @@ export const SECTIONS = [
         '"Last Run Results" lists each PR scanned with its score and number of issues.',
       ] },
       { type: 'para', text: 'The PR comment shows the security score, a count of critical, high, medium and low issues, the files scanned and an expandable entry per finding with its description and recommendation. If the PR contains text that tries to instruct the automated reviewer, the comment says manual review is required.' },
-      { type: 'note', text: 'The page describes automatic polling of open PRs every 5 minutes. That background check is currently turned off, so use "Run Now" to scan.' },
+      { type: 'note', text: 'Pull requests are scanned when you click "Run Now". There is no automatic background check.' },
     ],
   },
   {
@@ -313,7 +317,7 @@ export const SECTIONS = [
     icon: 'crosshair',
     color: 'rose',
     content: [
-      { type: 'para', text: 'The Red Team Tracker gathers every vulnerability from your code scans in one table and lets you simulate how each could be exploited. Open it at /RedTeam, from the "Red Team" button on the Policy Engine page, or from the "Threat Actor Attack Chains" card on the Home page.' },
+      { type: 'para', text: 'The Red Team Tracker gathers every vulnerability from your code scans in one table and lets you simulate how each could be exploited. Open it from More in the top navigation, the Pages menu, the "Red Team" button on the Policy Engine page, or from the "Threat Actor Attack Chains" card on the Home page.' },
       { type: 'steps', items: [
         'Review the metrics at the top: Critical Vulnerabilities, High Risk, Open / Unresolved, Exploited (Tested) and Fixed.',
         'Filter the Vulnerability Tracker by severity and status, and sort by severity, vulnerability or file. Click a row to see its description, recommendation, related CVEs and threat landscape.',
