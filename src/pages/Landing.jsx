@@ -9,6 +9,7 @@ import {
 import { Button } from '@/components/ui/button';
 import FounderSection from '../components/landing/FounderSection';
 import ComparisonSection from '../components/landing/ComparisonSection';
+import DemoVideoSection from '@/components/landing/DemoVideoSection';
 import SegmentsSection from '../components/landing/SegmentsSection';
 import SDVOSBBadge from '../components/government/SDVOSBBadge';
 import PricingPlans from '@/components/pricing/PricingPlans';
@@ -250,6 +251,9 @@ export default function Landing() {
             ))}
           </motion.div>
         </section>
+
+        {/* Demo video */}
+        <DemoVideoSection />
 
         {/* How it works */}
         <section id="how-it-works" className="max-w-6xl mx-auto px-6 py-20">
